@@ -65,6 +65,19 @@
     { "name": "티앤알 10000mAh", "models": ["P-10000A"], "mah": 10000, "ai": [["value", 2]] },
     { "name": "유그린 맥플로웨어 10000mAh", "models": ["PB570"], "mah": 10000, "ai": [["magnetic", 1]] },
     { "name": "앤커 맥고 나노 5000mAh", "models": ["A1665"], "mah": 5000, "ai": [["best", 1]] },
-    { "name": "벨킨 Qi2 15W 5000mAh", "models": ["BPD006bt"], "mah": 5000, "ai": [["magnetic", 1]] }
+    { "name": "벨킨 Qi2 15W 5000mAh", "models": ["BPD006bt"], "mah": 5000, "ai": [["magnetic", 1]] },
+    { "name": "삼성 10000mAh 25W", "models": ["EB-P3400"], "mah": 10000, "ai": [] },
+    { "name": "삼성 마그넷 무선 5000mAh", "models": ["EB-U2500"], "mah": 5000, "ai": [] },
+    { "name": "앤커 나노 10000mAh 45W", "models": ["A1638"], "mah": 10000, "ai": [] },
+    { "name": "앤커 파워뱅크 20000mAh 87W (A1383)", "models": ["A1383"], "mah": 20000, "ai": [] },
+    { "name": "앤커 맥고 Qi2 10000mAh", "models": ["A1654"], "mah": 10000, "ai": [] },
+    { "name": "벨킨 Qi2 25W 10000mAh", "models": ["BPD022"], "mah": 10000, "ai": [] },
+    { "name": "벨킨 울트라차지 프로 10000mAh", "models": ["BPD014"], "mah": 10000, "ai": [] },
+    { "name": "벨킨 부스트차지 초슬림 10000mAh", "models": ["BPD015"], "mah": 10000, "ai": [] },
+    { "name": "벨킨 부스트차지 슬림 5000mAh", "models": ["BPD010"], "mah": 5000, "ai": [] },
+    { "name": "벨킨 부스트차지 15W 10000mAh", "models": ["BPB011", "BPB011bt"], "mah": 10000, "ai": [] },
+    { "name": "아트뮤 Qi2 초슬림 5000mAh", "models": ["QB310"], "mah": 5000, "ai": [] },
+    { "name": "베이스어스 케어셀 10000mAh", "models": ["FM11"], "mah": 10000, "ai": [] },
+    { "name": "모루이 20000mAh", "models": ["MT-65"], "mah": 20000, "ai": [] }
   ]
 }

@@ -4,171 +4,814 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>보조배터리 기내 반입 확인</title>
-<meta name="description" content="보조배터리 모델명과 용량으로 확인하는 2027년 1월 1일 이후 기내 반입 기준. 100Wh, 리콜, 개수, 항공사, 중국 국내선 조건 포함.">
+<meta name="description" content="보조배터리 모델명과 비행 조건으로 확인하는 2027년 1월 1일 이후 기내 반입 기준. 100Wh, 리콜, 개수, 항공사, 중국 국내선 조건 포함.">
+<link rel="canonical" href="https://namgh98-star.github.io/powerbank-carry-on-check/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="보조배터리 기내 반입 확인">
+<meta property="og:description" content="모델명과 비행 조건으로 2027년 1월 1일 이후 기내 반입 가능 여부를 바로 확인. 100Wh, 리콜, 개수, 중국 국내선 기준 포함.">
+<meta property="og:url" content="https://namgh98-star.github.io/powerbank-carry-on-check/">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='24' height='16' rx='5' fill='%23262f3c'/%3E%3Crect x='28' y='13' width='2' height='6' rx='1' fill='%23262f3c'/%3E%3Crect x='7' y='12' width='11' height='8' rx='2' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23191f28'/%3E%3Cpath d='M8 18.5l16-6.5-2.5 4.2L24 19l-5.2-.5-4.3 4.5-1.5-4.2z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <style>
 :root {
-  --strong: #141a24; --ink: #354153; --sub: #5a6474; --wash: #f2f3f8; --line: #e5e8ef; --case: #262f3c;
-  --act: #0069ff; --no: #d22030; --check: #8a5a00; --pass: #027a4a;
-  --bar-no: #f04452; --bar-check: #ffa927; --bar-pass: #b4bbcb;
+  --bg: oklch(0.979 0.004 271.4);
+  --surface: oklch(1.000 0.000 0.0);
+  --fill: #f2f4f6;
+  --fill-hover: #e5e8eb;
+  --line: #eef0f3;
+  --line-strong: #d9dde3;
+
+  --ink: #191f28;
+  --sub: #6b7684;
+  --muted: #8b95a1;
+
+  --accent: oklch(0.548 0.250 270.3);
+  --accent-press: oklch(0.400 0.193 269.5);
+  --accent-weak: oklch(0.975 0.012 281.1);
+
+  --pass: oklch(0.536 0.109 167.9);
+  --pass-bg: oklch(0.968 0.018 168);
+
+  --no: oklch(0.579 0.237 28.1);
+  --no-bg: oklch(0.977 0.010 17.3);
+
+  --check: oklch(0.570 0.185 38.4);
+  --check-bg: oklch(0.982 0.010 67.7);
+  --check-line: oklch(0.865 0.068 58);
+
+  --ease: cubic-bezier(.33, 1, .68, 1);
 }
-* { box-sizing: border-box; margin: 0; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
-body { font: 400 15px/1.5 "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: var(--ink); background: #cbd1dc; word-break: keep-all; }
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Pretendard, "Apple SD Gothic Neo", Roboto, Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  word-break: keep-all;
+  font-feature-settings: "tnum" 1;
+}
+
 button, input, select { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--act); outline-offset: 2px; }
-.phone { position: relative; width: 360px; height: 740px; margin: 20px auto; overflow: auto; background: var(--wash); border-radius: 28px; scrollbar-width: none; }
-@media (max-width: 480px) { .phone { width: auto; height: auto; min-height: 100dvh; margin: 0; overflow: visible; border-radius: 0; } }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-section, .top { background: #fff; }
-section { padding: 20px 20px 24px; margin-bottom: 8px; }
-.top { display: flex; justify-content: space-between; align-items: center; height: 48px; padding: 0 20px; color: var(--strong); font-weight: 600; }
-.small, .top small { font-size: 13px; font-weight: 400; color: var(--sub); }
-h1 { font-size: 15px; font-weight: 600; }
-h2 { font-size: 20px; line-height: 28px; font-weight: 700; color: var(--strong); }
-.no { color: var(--no); } .check { color: var(--check); } .pass { color: var(--pass); }
+.shell {
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
 
-.answer { padding-top: 4px; }
-.pack { position: relative; margin-top: 10px; background: var(--case); border-radius: 20px; padding: 8px 36px 8px 20px; color: #fff; }
-.pack::after { content: ""; position: absolute; right: 0; top: 50%; width: 7px; height: 56px; margin-top: -28px; border-radius: 4px 0 0 4px; background: var(--strong); }
-.pack label { display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; align-items: center; }
-.pack span { font-size: 13px; color: #cbd1dc; }
-.pack input { width: 100%; height: 44px; border: 0; background: none; font-size: 20px; font-weight: 700; text-overflow: ellipsis; }
-.pack input::placeholder { color: #b4bbcb; font-weight: 400; font-size: 15px; }
-.pack :focus-visible { outline-color: #99ceff; outline-offset: -3px; border-radius: 8px; }
+@media (min-width: 500px) {
+  .shell {
+    min-height: calc(100dvh - 32px);
+    margin: 16px auto;
+    border: 1px solid oklch(0.938 0.007 277.2);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 0 8px oklch(0 0 0 / 0.05);
+  }
+}
 
-.verdict { margin-top: 18px; font-size: 40px; line-height: 50px; font-weight: 700; letter-spacing: -.02em; }
-.reason { font-size: 17px; color: var(--strong); }
-.gauge { margin-top: 12px; }
-.scale { position: relative; height: 20px; font-size: 13px; line-height: 20px; color: var(--sub); }
-.scale span { position: absolute; left: 66.667%; transform: translateX(-50%); }
-.bar { position: relative; height: 10px; border-radius: 4px; background: var(--wash); }
-.bar i { display: block; height: 100%; border-radius: 4px; }
-.bar i.no { background: var(--bar-no); } .bar i.check { background: var(--bar-check); } .bar i.pass { background: var(--bar-pass); }
-.bar::after { content: ""; position: absolute; left: 66.667%; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--strong); }
-.reason a, .others a, .batch a { display: inline-block; padding: 4px 0; font-size: 13px; color: var(--sub); }
-.others { list-style: none; padding: 0; margin-top: 4px; }
-.batch { margin-top: 16px; border: 0; padding: 0; }
-.batch legend { padding: 0; color: var(--strong); font-weight: 600; }
-.batch div { display: flex; gap: 20px; }
-.batch label { display: flex; align-items: center; gap: 8px; min-height: 44px; }
-.batch input { width: 20px; height: 20px; margin: 0; accent-color: var(--act); }
-.facts { margin-top: 16px; }
-.facts div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
-.facts dt { color: var(--sub); } .facts dd { color: var(--strong); text-align: right; } .facts a { color: inherit; }
+.scene {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 180ms var(--ease);
+}
 
-.trip { display: grid; grid-template-columns: minmax(0, 1fr) 100px; gap: 12px; }
-.trip h2 { grid-column: 1 / -1; }
-.trip label { display: grid; gap: 6px; min-width: 0; }
-.trip select { width: 100%; height: 48px; border: 0; border-radius: 14px; background: var(--wash); padding: 0 12px; color: var(--strong); font-size: 16px; }
-.trip .tick { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; min-height: 44px; margin-bottom: -10px; }
-.tick input { width: 22px; height: 22px; accent-color: var(--act); flex: none; }
+@media (min-width: 500px) {
+  .scene { min-height: 760px; }
+}
 
-.list { padding-inline: 0; } .list > h2, .list > p, .list > .scale { margin-inline: 20px; }
-.list > .scale { margin-top: 12px; }
-.rows { list-style: none; padding: 0; }
-.row { display: block; width: 100%; padding: 10px 20px 14px; border: 0; background: none; text-align: left; cursor: pointer; }
-.row[aria-current=true] { background: #ebf5ff; }
-.row:active { background: var(--wash); }
-.row:focus-visible { outline-offset: -3px; }
-.head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
-.name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--strong); font-weight: 600; }
-.state { flex: none; } .state.no, .state.check { font-weight: 600; } .state.pass { color: var(--sub); }
-.more { display: block; width: calc(100% - 40px); min-height: 48px; margin: 8px 20px 0; border: 0; border-radius: 14px; background: var(--wash); font-weight: 600; cursor: pointer; }
-.src { background: #fff; margin: 0; padding: 16px 20px 24px; font-size: 13px; color: var(--sub); } .src a { color: inherit; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-.cta { position: sticky; z-index: 2; bottom: 0; background: #fff; border-top: 1px solid var(--line); padding: 12px 20px calc(16px + env(safe-area-inset-bottom)); }
-.cta button { display: block; width: 100%; min-height: 56px; border: 0; border-radius: 16px; background: var(--act); color: #fff; font-size: 17px; font-weight: 600; cursor: pointer; }
-.cta button:active { background: #0052e0; transform: scale(.96); }
+@media (prefers-reduced-motion: reduce) {
+  .scene { animation: none; }
+}
+
+.step-top { padding: 16px 22px 0; }
+.bar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 28px;
+  margin-bottom: 10px;
+}
+.brand-txt { font-size: 13px; font-weight: 600; color: var(--sub); }
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 6px 0 0;
+  margin-left: -4px;
+  border: 0;
+  background: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--sub);
+  cursor: pointer;
+}
+.back-btn svg { width: 16px; height: 16px; }
+@media (hover: hover) and (pointer: fine) {
+  .back-btn:hover { color: var(--ink); }
+}
+.step-num { font-size: 12px; font-weight: 700; color: var(--accent); }
+.step-num.muted { color: var(--sub); }
+
+.prog { height: 3px; border-radius: 3px; background: var(--fill); overflow: hidden; }
+.prog i { display: block; height: 100%; border-radius: 3px; background: var(--accent); transition: width 220ms var(--ease); }
+.prog i.pass { background: var(--pass); }
+.prog i.no { background: var(--no); }
+.prog i.check { background: var(--check); }
+
+.s1-main {
+  flex: 1;
+  padding: 40px 22px 20px;
+  display: flex;
+  flex-direction: column;
+}
+.s-title {
+  font-size: 26px;
+  line-height: 1.32;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.s-desc {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sub);
+}
+
+.field {
+  margin-top: 26px;
+  min-height: 56px;
+  padding: 0 12px 0 16px;
+  border-radius: 16px;
+  background: var(--fill);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: box-shadow 150ms var(--ease), background-color 150ms var(--ease);
+}
+.field:focus-within {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1.5px var(--accent), 0 0 0 4px var(--accent-weak);
+}
+.field svg.ico { width: 19px; height: 19px; color: var(--sub); flex: none; }
+.field input {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  border: 0;
+  background: none;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  outline: none;
+}
+.field input::placeholder { font-size: 16px; font-weight: 400; color: var(--muted); }
+.field .unit { font-size: 14px; font-weight: 600; color: var(--sub); padding-right: 4px; }
+
+.clear-btn {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill-hover);
+  color: var(--sub);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.clear-btn svg { width: 15px; height: 15px; }
+
+.examples {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.ex-link {
+  padding: 6px 2px;
+  min-height: 36px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #d1d6db;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ex-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+}
+
+.alt-btn {
+  margin-top: 14px;
+  align-self: flex-start;
+  min-height: 40px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--sub);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .alt-btn:hover { color: var(--ink); }
+}
+
+.hits-box {
+  margin-top: 14px;
+  border-radius: 16px;
+  background: var(--fill);
+  overflow: hidden;
+}
+.hits-head {
+  padding: 10px 16px 6px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--sub);
+}
+.hits-list { list-style: none; padding: 0; }
+.hit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  padding: 10px 16px;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease);
+}
+.hit:focus-visible { outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) {
+  .hit:hover { background: var(--fill-hover); }
+}
+.hit:active { background: var(--fill-hover); }
+.hit-main { min-width: 0; flex: 1; }
+.hit-name {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hit-meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--sub);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hit-state { flex: none; font-size: 13px; font-weight: 700; }
+.pass { color: var(--pass); }
+.no { color: var(--no); }
+.check { color: var(--check); }
+
+.other-hit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-top: 1px solid #e3e6ea;
+  background: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.cap-panel {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--fill);
+}
+.cap-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+.cap-panel-head b { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+.cap-back {
+  border: 0;
+  background: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sub);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.cap-panel p { font-size: 12.5px; color: var(--sub); }
+.cap-panel .field { margin-top: 12px; background: var(--surface); }
+.wh-box {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--check-bg);
+  border: 1px solid var(--check-line);
+}
+.wh-box label { display: block; font-size: 12.5px; font-weight: 700; color: var(--check); }
+.wh-box .field { margin-top: 8px; min-height: 48px; }
+.wh-box .field input { height: 46px; font-size: 16px; }
+
+.s-foot { padding: 14px 22px calc(24px + env(safe-area-inset-bottom)); }
+.cta {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 56px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover:not(:disabled) { background: var(--accent-press); }
+}
+.cta:disabled { background: var(--fill-hover); color: var(--muted); cursor: default; }
+.cta.secondary { background: var(--fill); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .cta.secondary:hover { background: var(--fill-hover); }
+}
+
+.scroll-hint {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--sub);
+  text-decoration: none;
+}
+.scroll-hint b { color: var(--no); font-weight: 700; }
+
+.band { height: 10px; background: var(--fill); }
+.ai-sec { padding: 26px 22px 28px; background: var(--surface); }
+.ai-kicker { font-size: 12.5px; color: var(--sub); }
+.ai-title {
+  margin-top: 4px;
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.ai-title em { font-style: normal; color: var(--no); }
+.ai-sub { margin-top: 4px; font-size: 12.5px; color: var(--sub); margin-bottom: 16px; }
+.ai-list { list-style: none; padding: 0; margin: 0 -16px; }
+.ai-list li + li { border-top: 1px solid var(--line); }
+.more-btn {
+  width: 100%;
+  height: 48px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--fill);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sub);
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .more-btn:hover { background: var(--fill-hover); color: var(--ink); }
+}
+
+.s2-main {
+  flex: 1;
+  padding: 28px 22px 20px;
+  display: flex;
+  flex-direction: column;
+}
+.picked-tag { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+.group { margin-top: 24px; }
+.lbl { display: block; font-size: 13px; font-weight: 600; color: var(--sub); margin-bottom: 8px; }
+.select-wrap { position: relative; }
+.select-wrap select {
+  width: 100%;
+  height: 54px;
+  padding: 0 40px 0 16px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--fill);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  appearance: none;
+  cursor: pointer;
+}
+.select-wrap svg {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  color: var(--sub);
+  pointer-events: none;
+}
+.helper { margin-top: 7px; font-size: 12px; color: var(--sub); }
+.helper.warn { color: var(--check); font-weight: 600; }
+
+.seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.seg-3 { grid-template-columns: repeat(3, 1fr); }
+.seg-btn {
+  height: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--fill);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--sub);
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+.seg-btn[aria-pressed="true"] { background: var(--ink); color: #fff; font-weight: 700; }
+
+.toggle-card {
+  margin-top: 24px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--fill);
+}
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.toggle-text b { display: block; font-size: 15px; font-weight: 700; color: var(--ink); }
+.toggle-text span { display: block; margin-top: 2px; font-size: 12px; color: var(--sub); }
+.sw { position: relative; flex: none; width: 46px; height: 28px; }
+.sw input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.sw-track {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: #d1d6db;
+  transition: background-color 160ms var(--ease);
+}
+.sw-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #fff;
+  transition: transform 160ms var(--ease);
+}
+.sw input:checked + .sw-track { background: var(--accent); }
+.sw input:checked + .sw-track::after { transform: translateX(18px); }
+.sw input:focus-visible + .sw-track { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.ccc-sub { margin-top: 14px; padding-top: 14px; border-top: 1px solid #e1e4e8; }
+.ccc-sub .lbl { margin-bottom: 8px; color: var(--ink); }
+.ccc-sub .seg-btn { background: var(--surface); }
+.ccc-sub .seg-btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+.s3-top-wrap { padding-bottom: 22px; }
+.s3-top-wrap.pass { background: var(--pass-bg); }
+.s3-top-wrap.no { background: var(--no-bg); }
+.s3-top-wrap.check { background: var(--check-bg); }
+
+.s3-hero { padding: 22px 22px 0; }
+.s3-model { font-size: 13px; font-weight: 600; color: var(--sub); }
+.s3-verdict {
+  margin-top: 6px;
+  font-size: 36px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.s3-say { margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.s3-reasons {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--sub);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.s3-reasons a { font-size: 12px; color: var(--sub); }
+
+.gauge { margin-top: 18px; padding: 13px 15px; border-radius: 14px; background: var(--surface); }
+.g-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: var(--sub); margin-bottom: 9px; }
+.g-head strong { font-size: 15px; font-weight: 700; color: var(--ink); }
+.g-head strong.no { color: var(--no); }
+.bar { position: relative; height: 8px; border-radius: 99px; background: var(--fill-hover); }
+.bar i { display: block; height: 100%; border-radius: 99px; }
+.bar i.pass { background: var(--pass); }
+.bar i.check { background: var(--check); }
+.bar i.no { background: var(--no); }
+.bar::after {
+  content: "";
+  position: absolute;
+  left: 66.667%;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+.scale { display: flex; justify-content: space-between; position: relative; margin-top: 6px; font-size: 11px; color: var(--sub); }
+.scale .lim { position: absolute; left: 66.667%; transform: translateX(-50%); font-weight: 700; color: var(--ink); }
+
+.s3-body { flex: 1; padding: 22px 22px 10px; }
+
+.cond-card {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--check-bg);
+  border: 1px solid var(--check-line);
+}
+.cond-card b { display: block; font-size: 14px; font-weight: 700; color: var(--ink); }
+.cond-card p { margin-top: 4px; font-size: 12.5px; line-height: 1.5; color: var(--ink); }
+.cond-link { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--accent); }
+.cond-card .seg { margin-top: 12px; }
+.cond-card .seg-btn { background: var(--surface); height: 44px; font-size: 13px; }
+.cond-card .seg-btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.cond-note {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--check);
+}
+.cond-card .field { margin-top: 10px; min-height: 46px; background: var(--surface); }
+.cond-card .field input { height: 44px; font-size: 15.5px; }
+
+.s3-body h2 { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+.tips { list-style: none; padding: 0; }
+.tip {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.tip:last-child { border-bottom: 0; }
+.tip-n { font-size: 13px; font-weight: 700; }
+.tip b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+.tip span { display: block; font-size: 12.5px; color: var(--sub); margin-top: 2px; line-height: 1.45; }
+
+.facts {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--sub);
+}
+.facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.facts dd { color: var(--ink); font-weight: 600; text-align: right; }
+
+.src {
+  background: var(--fill);
+  padding: 20px 22px 28px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--sub);
+}
+.src-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; }
+.src-final { margin-top: 10px; padding-top: 10px; border-top: 1px solid #e1e4e8; color: var(--ink); font-weight: 600; }
 </style>
 </head>
 <body>
-<main class="phone">
-  <header class="top"><h1>보조배터리 기내 반입 확인</h1><small>2027년 1월 1일 기준</small></header>
-  <section class="answer">
-    <p class="small from">AI가 추천한 제품</p><h2 class="title">알로코리아 3007PD</h2>
-    <div class="pack">
-      <label><span>모델명</span><input name="model" value="3007PD" inputmode="text" placeholder="라벨에 적힌 모델명" autocomplete="off" autocapitalize="off" spellcheck="false"><span></span></label>
-      <label><span>용량</span><input name="mah" value="30,000" inputmode="decimal" placeholder="예: 10,000" autocomplete="off" autocapitalize="off" spellcheck="false"><span>mAh</span></label>
-      <label><span>정격</span><input name="wh" value="111" inputmode="decimal" placeholder="없으면 비움" autocomplete="off" autocapitalize="off" spellcheck="false"><span>Wh</span></label>
-      <label><span>인증번호</span><input name="kc" value="" inputmode="text" placeholder="없으면 비움" autocomplete="off" autocapitalize="off" spellcheck="false"><span></span></label>
+<div class="shell">
+  <section class="scene" id="scene1" aria-label="1단계 모델명 입력">
+    <header class="step-top">
+      <div class="bar-row"><span class="brand-txt">보조배터리 기내 반입 확인</span><span class="step-num">1 / 3</span></div>
+      <div class="prog"><i style="width:33.3%"></i></div>
+    </header>
+    <div class="s1-main">
+      <h1 class="s-title">가져갈 보조배터리<br>모델명 입력</h1>
+      <p class="s-desc">본체 뒷면 라벨의 영문과 숫자 기준 (2027년 1월 1일)</p>
+      <div class="field">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" placeholder="예: EB-P3400, 3007PD" aria-label="모델명" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next">
+        <button class="clear-btn" type="button" id="clearQ" aria-label="입력 지우기" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="s1Dynamic">
+        <div class="examples">
+          <span>예시</span>
+          <button class="ex-link" type="button" data-pick="EB-P3400">EB-P3400</button>
+          <button class="ex-link" type="button" data-pick="3007PD">3007PD</button>
+          <button class="ex-link" type="button" data-pick="PB2030MI">PB2030MI</button>
+        </div>
+        <button class="alt-btn" type="button" data-cap-on>모델명을 모르면 용량(mAh)으로 확인 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
     </div>
-    <div class="result" aria-live="polite"><p class="verdict no">반입 불가</p>
-    <p class="reason"><b>111</b>Wh, <b>100</b>Wh 초과<br><a href="https://www.news1.kr/industry/general-industry/6404340" target="_blank" rel="noopener">100Wh 기준 보도</a></p>
-    
-    <p>위탁 수하물로도 부칠 수 없음</p>
-    <div class="gauge"><div class="scale"><span>100Wh</span></div><div class="bar"><i class="no" style="width:74%"></i></div></div></div>
-    <div class="ask"></div>
-    <dl class="facts">
-    <div><dt><a href="https://www.genrank.com/ko-kr/q/chargers-power-banks-offer-value-ko" target="_blank" rel="noopener">가성비 질문</a>의 AI 답변</dt><dd><b>24</b>개 중 <b>3</b>개에 나옴</dd></div>
-    <div><dt><a href="https://search.danawa.com/?query=%EC%95%8C%EB%A1%9C%EC%BD%94%EB%A6%AC%EC%95%84+30000mAh" target="_blank" rel="noopener">다나와 상품 정보</a></dt><dd>기내반입가능</dd></div></dl>
+    <div class="s-foot">
+      <button class="cta" type="button" id="toS2" disabled>다음</button>
+      <a class="scroll-hint" href="#aiList"><span>AI 추천 216개 중 <b>27개</b> 100Wh 초과</span><span>목록 보기 ↓</span></a>
+    </div>
   </section>
-  <section><form class="trip"><h2>여행 조건</h2>
-    <label><span class="small">항공사</span><select name="airline"><option>대한항공</option><option>제주항공</option><option>진에어</option><option>트리니티항공</option><option>에어부산</option><option>에어서울</option><option>이스타항공</option><option>에어프레미아</option><option>에어로케이항공</option><option>파라타항공</option><option>일본항공</option><option>전일본공수</option><option>싱가포르항공</option><option>에바항공</option><option value="">그 외 항공사</option></select></label>
-    <label><span class="small">가져갈 개수</span><select name="count"><option value="1">1개</option><option value="2">2개</option><option value="3">3개</option><option value="4">4개</option></select></label>
-    <label class="tick"><input type="checkbox" name="china">중국 국내선도 탑승</label>
-    <label class="tick" hidden><input type="checkbox" name="ccc">제품에 CCC 인증 표시 있음</label>
-  </form></section>
-  <section class="list"><h2>AI가 추천한 보조배터리</h2>
-    <p><b>22</b>개 중 반입 불가 <b>1</b>개, 확인 필요 <b>4</b>개</p>
-    <p>AI 답변 <b>216</b>개 중 <b>27</b>개가 100Wh 넘는 제품 언급</p><div class="scale"><span>100Wh</span></div>
-    <ul class="rows"><li><button class="row" type="button" data-i="0" aria-current="true">
-      <span class="head"><span class="name">알로코리아 3007PD</span><span class="state no">반입 불가</span></span>
-      <div class="bar"><i class="no" style="width:74%"></i></div></button></li><li><button class="row" type="button" data-i="1" aria-current="false">
-      <span class="head"><span class="name">엑티몬 65W PD 30000mAh</span><span class="state check">확인 필요</span></span>
-      <div class="bar"><i class="check" style="width:74%"></i></div></button></li><li><button class="row" type="button" data-i="3" aria-current="false">
-      <span class="head"><span class="name">앤커 프라임 737 27650mAh</span><span class="state check">확인 필요</span></span>
-      <div class="bar"><i class="check" style="width:68.20333333333333%"></i></div></button></li><li><button class="row" type="button" data-i="4" aria-current="false">
-      <span class="head"><span class="name">INIU 25600mAh</span><span class="state check">확인 필요</span></span>
-      <div class="bar"><i class="check" style="width:63.14666666666666%"></i></div></button></li><li><button class="row" type="button" data-i="8" aria-current="false">
-      <span class="head"><span class="name">샤오미 33W 20000mAh 일체형</span><span class="state check">확인 필요</span></span>
-      <div class="bar"><i class="pass" style="width:49.333333333333336%"></i></div></button></li><li><button class="row" type="button" data-i="2" aria-current="false">
-      <span class="head"><span class="name">앤커 프라임 26250mAh 300W</span><span class="state pass"><b>99.75</b>Wh</span></span>
-      <div class="bar"><i class="pass" style="width:66.5%"></i></div></button></li><li><button class="row" type="button" data-i="5" aria-current="false">
-      <span class="head"><span class="name">앤커 랩탑 파워뱅크 25000mAh</span><span class="state pass">약 <b>93</b>Wh</span></span>
-      <div class="bar"><i class="pass" style="width:61.66666666666667%"></i></div></button></li><li hidden><button class="row" type="button" data-i="6" aria-current="false">
-      <span class="head"><span class="name">유그린 PB722</span><span class="state pass">약 <b>90</b>Wh</span></span>
-      <div class="bar"><i class="pass" style="width:59.999199999999995%"></i></div></button></li><li hidden><button class="row" type="button" data-i="7" aria-current="false">
-      <span class="head"><span class="name">삼성 20000mAh 45W</span><span class="state pass">약 <b>74</b>Wh</span></span>
-      <div class="bar"><i class="pass" style="width:49.333333333333336%"></i></div></button></li><li hidden><button class="row" type="button" data-i="9" aria-current="false">
-      <span class="head"><span class="name">보바 20000mAh</span><span class="state pass">약 <b>74</b>Wh</span></span>
-      <div class="bar"><i class="pass" style="width:49.333333333333336%"></i></div></button></li><li hidden><button class="row" type="button" data-i="10" aria-current="false">
-      <span class="head"><span class="name">보바 그립 20000mAh</span><span class="state pass">약 <b>74</b>Wh</span></span>
-      <div class="bar"><i class="pass" style="width:49.333333333333336%"></i></div></button></li><li hidden><button class="row" type="button" data-i="11" aria-current="false">
-      <span class="head"><span class="name">앤커 파워뱅크 20000mAh 87W</span><span class="state pass">약 <b>74</b>Wh</span></span>
-      <div class="bar"><i class="pass" style="width:49.333333333333336%"></i></div></button></li><li hidden><button class="row" type="button" data-i="12" aria-current="false">
-      <span class="head"><span class="name">알로코리아 20000mAh</span><span class="state pass">약 <b>74</b>Wh</span></span>
-      <div class="bar"><i class="pass" style="width:49.333333333333336%"></i></div></button></li><li hidden><button class="row" type="button" data-i="13" aria-current="false">
-      <span class="head"><span class="name">아트뮤 Qi2 25W 10000mAh</span><span class="state pass">약 <b>37</b>Wh</span></span>
-      <div class="bar"><i class="pass" style="width:24.666666666666668%"></i></div></button></li><li hidden><button class="row" type="button" data-i="14" aria-current="false">
-      <span class="head"><span class="name">앤커 맥고 10000mAh 30W</span><span class="state pass">약 <b>37</b>Wh</span></span>
-      <div class="bar"><i class="pass" style="width:24.666666666666668%"></i></div></button></li><li hidden><button class="row" type="button" data-i="15" aria-current="false">
-      <span class="head"><span class="name">벨킨 Qi2 15W 10000mAh</span><span class="state pass">약 <b>37</b>Wh</span></span>
-      <div class="bar"><i class="pass" style="width:24.666666666666668%"></i></div></button></li><li hidden><button class="row" type="button" data-i="16" aria-current="false">
-      <span class="head"><span class="name">앤커 나노 10000mAh 30W</span><span class="state pass">약 <b>37</b>Wh</span></span>
-      <div class="bar"><i class="pass" style="width:24.666666666666668%"></i></div></button></li><li hidden><button class="row" type="button" data-i="17" aria-current="false">
-      <span class="head"><span class="name">샤오미 10000mAh 22.5W</span><span class="state pass">약 <b>37</b>Wh</span></span>
-      <div class="bar"><i class="pass" style="width:24.666666666666668%"></i></div></button></li><li hidden><button class="row" type="button" data-i="18" aria-current="false">
-      <span class="head"><span class="name">티앤알 10000mAh</span><span class="state pass">약 <b>37</b>Wh</span></span>
-      <div class="bar"><i class="pass" style="width:24.666666666666668%"></i></div></button></li><li hidden><button class="row" type="button" data-i="19" aria-current="false">
-      <span class="head"><span class="name">유그린 맥플로웨어 10000mAh</span><span class="state pass">약 <b>37</b>Wh</span></span>
-      <div class="bar"><i class="pass" style="width:24.666666666666668%"></i></div></button></li><li hidden><button class="row" type="button" data-i="20" aria-current="false">
-      <span class="head"><span class="name">앤커 맥고 나노 5000mAh</span><span class="state pass">약 <b>19</b>Wh</span></span>
-      <div class="bar"><i class="pass" style="width:12.333333333333334%"></i></div></button></li><li hidden><button class="row" type="button" data-i="21" aria-current="false">
-      <span class="head"><span class="name">벨킨 Qi2 15W 5000mAh</span><span class="state pass">약 <b>19</b>Wh</span></span>
-      <div class="bar"><i class="pass" style="width:12.333333333333334%"></i></div></button></li></ul>
-    <button class="more" type="button">나머지 15개 보기</button></section>
-  <footer class="src">출처: GenRank.com, 2026년 12월 27일 주까지 4주간 AI 6곳의 답변<br>
-    답변 216개는 2026년 10월 25일 주부터 10주간 직접 집계, 30,000mAh 이상을 100Wh 초과로 추정<br>
-    <a href="https://www.safetykorea.kr/recall/recallBoard" target="_blank" rel="noopener">제품안전정보센터 리콜</a>, <a href="https://www.wikitree.co.kr/articles/1169823" target="_blank" rel="noopener">항공사 리콜 목록 보도</a>, <a href="https://www.news1.kr/industry/general-industry/6404340" target="_blank" rel="noopener">100Wh 기준 보도</a><br>
-    자료 확인일 2026년 12월 31일<br>최종 결정은 항공사와 보안검색에서 합니다.</footer>
-  <div class="cta"><button type="button">내 보조배터리로 확인</button></div></main>
+
+  <section class="scene" id="scene2" aria-label="2단계 비행 조건" hidden>
+    <header class="step-top">
+      <div class="bar-row">
+        <button class="back-btn" type="button" data-go="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>이전</button>
+        <span class="step-num">2 / 3</span>
+      </div>
+      <div class="prog"><i style="width:66.6%"></i></div>
+    </header>
+    <div class="s2-main">
+      <span class="picked-tag" id="pickedTag"></span>
+      <h2 class="s-title">비행 조건 확인</h2>
+      <p class="s-desc">기본값 그대로면 바로 결과 확인</p>
+
+      <div class="group">
+        <label class="lbl" for="airline">항공사</label>
+        <div class="select-wrap">
+          <select id="airline"><option>대한항공</option><option>제주항공</option><option>진에어</option><option>트리니티항공</option><option>에어부산</option><option>에어서울</option><option>이스타항공</option><option>에어프레미아</option><option>에어로케이항공</option><option>파라타항공</option><option>일본항공</option><option>전일본공수</option><option>싱가포르항공</option><option>에바항공</option><option value="">그 외 항공사</option></select>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <p class="helper">목록에 없으면 '그 외 항공사' 선택</p>
+      </div>
+
+      <div class="group">
+        <span class="lbl">가져갈 개수 (1인 기준)</span>
+        <div class="seg" id="countSeg" role="group" aria-label="가져갈 개수"></div>
+        <p class="helper warn" id="countWarn" hidden>1인 2개까지 반입 가능, 동행자가 있으면 각자 가방에 나누어 소지</p>
+      </div>
+
+      <div class="toggle-card">
+        <label class="toggle-row">
+          <span class="toggle-text">
+            <b>중국 국내선도 탑승</b>
+            <span>CCC 표시 없으면 불가, 국제선 환승도 현장 검사 주의</span>
+          </span>
+          <span class="sw">
+            <input type="checkbox" id="china">
+            <span class="sw-track" aria-hidden="true"></span>
+          </span>
+        </label>
+        <div class="ccc-sub" id="cccSub" hidden>
+          <span class="lbl">제품에 CCC 인증 표시가 있나요?</span>
+          <div class="seg seg-3" id="cccSeg" role="group" aria-label="CCC 인증 표시 여부"></div>
+        </div>
+      </div>
+    </div>
+    <div class="s-foot">
+      <button class="cta" type="button" id="toS3">결과 확인</button>
+    </div>
+  </section>
+
+  <section class="scene" id="scene3" aria-label="3단계 판정 결과" hidden></section>
+
+  <div id="belowFold">
+    <div class="band"></div>
+    <section class="ai-sec" id="aiList" aria-label="AI가 추천한 보조배터리">
+    <p class="ai-kicker">AI 답변 <b>216</b>개 중 <b>27</b>개가 100Wh 넘는 제품 언급</p>
+    <h2 class="ai-title">AI가 추천한 보조배터리</h2>
+    <p class="ai-sub">100Wh 초과 추천 <b>27</b>개, 주의 없음 13개, 누르면 바로 조건 확인</p>
+    <ul class="ai-list"><li><button class="hit" type="button" data-pick="3007PD">
+    <span class="hit-main"><span class="hit-name">알로코리아 3007PD</span><span class="hit-meta">3007PD, 30,000mAh, 111Wh</span></span>
+    <span class="hit-state no">아니오</span>
+  </button></li><li><button class="hit" type="button" data-pick="엑티몬 65W PD 30000mAh">
+    <span class="hit-main"><span class="hit-name">엑티몬 65W PD 30000mAh</span><span class="hit-meta">30,000mAh, 약 111Wh</span></span>
+    <span class="hit-state check">확인 필요</span>
+  </button></li><li><button class="hit" type="button" data-pick="앤커 프라임 737 27650mAh">
+    <span class="hit-main"><span class="hit-name">앤커 프라임 737 27650mAh</span><span class="hit-meta">27,650mAh, 약 102Wh</span></span>
+    <span class="hit-state check">확인 필요</span>
+  </button></li><li><button class="hit" type="button" data-pick="A110A">
+    <span class="hit-main"><span class="hit-name">앤커 프라임 26250mAh 300W</span><span class="hit-meta">A110A, 26,250mAh, 99.75Wh</span></span>
+    <span class="hit-state pass">예</span>
+  </button></li><li><button class="hit" type="button" data-pick="INIU 25600mAh">
+    <span class="hit-main"><span class="hit-name">INIU 25600mAh</span><span class="hit-meta">25,600mAh, 약 95Wh</span></span>
+    <span class="hit-state check">확인 필요</span>
+  </button></li><li><button class="hit" type="button" data-pick="A1695">
+    <span class="hit-main"><span class="hit-name">앤커 랩탑 파워뱅크 25000mAh</span><span class="hit-meta">A1695, 25,000mAh, 약 93Wh</span></span>
+    <span class="hit-state pass">예</span>
+  </button></li><li hidden><button class="hit" type="button" data-pick="PB722">
+    <span class="hit-main"><span class="hit-name">유그린 PB722</span><span class="hit-meta">PB722, 24,324mAh, 약 90Wh</span></span>
+    <span class="hit-state pass">예</span>
+  </button></li><li hidden><button class="hit" type="button" data-pick="EB-P4520">
+    <span class="hit-main"><span class="hit-name">삼성 20000mAh 45W</span><span class="hit-meta">EB-P4520, 20,000mAh, 약 74Wh</span></span>
+    <span class="hit-state pass">예</span>
+  </button></li><li hidden><button class="hit" type="button" data-pick="PB2030MI">
+    <span class="hit-main"><span class="hit-name">샤오미 33W 20000mAh 일체형</span><span class="hit-meta">PB2030MI, 20,000mAh, 약 74Wh</span></span>
+    <span class="hit-state check">확인 필요</span>
+  </button></li><li hidden><button class="hit" type="button" data-pick="VA-121">
+    <span class="hit-main"><span class="hit-name">보바 20000mAh</span><span class="hit-meta">VA-121, 20,000mAh, 약 74Wh</span></span>
+    <span class="hit-state pass">예</span>
+  </button></li><li hidden><button class="hit" type="button" data-pick="VA-123">
+    <span class="hit-main"><span class="hit-name">보바 그립 20000mAh</span><span class="hit-meta">VA-123, 20,000mAh, 약 74Wh</span></span>
+    <span class="hit-state pass">예</span>
+  </button></li><li hidden><button class="hit" type="button" data-pick="A1118">
+    <span class="hit-main"><span class="hit-name">앤커 파워뱅크 20000mAh 87W</span><span class="hit-meta">A1118, 20,000mAh, 약 74Wh</span></span>
+    <span class="hit-state pass">예</span>
+  </button></li><li hidden><button class="hit" type="button" data-pick="1000iQCPD">
+    <span class="hit-main"><span class="hit-name">알로코리아 20000mAh</span><span class="hit-meta">1000iQCPD, 20,000mAh, 약 74Wh</span></span>
+    <span class="hit-state pass">예</span>
+  </button></li><li hidden><button class="hit" type="button" data-pick="QB610">
+    <span class="hit-main"><span class="hit-name">아트뮤 Qi2 25W 10000mAh</span><span class="hit-meta">QB610, 10,000mAh, 약 37Wh</span></span>
+    <span class="hit-state pass">예</span>
+  </button></li><li hidden><button class="hit" type="button" data-pick="A1664">
+    <span class="hit-main"><span class="hit-name">앤커 맥고 10000mAh 30W</span><span class="hit-meta">A1664, 10,000mAh, 약 37Wh</span></span>
+    <span class="hit-state pass">예</span>
+  </button></li><li hidden><button class="hit" type="button" data-pick="BPD008bt">
+    <span class="hit-main"><span class="hit-name">벨킨 Qi2 15W 10000mAh</span><span class="hit-meta">BPD008bt, 10,000mAh, 약 37Wh</span></span>
+    <span class="hit-state pass">예</span>
+  </button></li><li hidden><button class="hit" type="button" data-pick="A1259">
+    <span class="hit-main"><span class="hit-name">앤커 나노 10000mAh 30W</span><span class="hit-meta">A1259, 10,000mAh, 약 37Wh</span></span>
+    <span class="hit-state pass">예</span>
+  </button></li><li hidden><button class="hit" type="button" data-pick="P15ZM">
+    <span class="hit-main"><span class="hit-name">샤오미 10000mAh 22.5W</span><span class="hit-meta">P15ZM, 10,000mAh, 약 37Wh</span></span>
+    <span class="hit-state pass">예</span>
+  </button></li><li hidden><button class="hit" type="button" data-pick="P-10000A">
+    <span class="hit-main"><span class="hit-name">티앤알 10000mAh</span><span class="hit-meta">P-10000A, 10,000mAh, 약 37Wh</span></span>
+    <span class="hit-state pass">예</span>
+  </button></li><li hidden><button class="hit" type="button" data-pick="PB570">
+    <span class="hit-main"><span class="hit-name">유그린 맥플로웨어 10000mAh</span><span class="hit-meta">PB570, 10,000mAh, 약 37Wh</span></span>
+    <span class="hit-state pass">예</span>
+  </button></li><li hidden><button class="hit" type="button" data-pick="A1665">
+    <span class="hit-main"><span class="hit-name">앤커 맥고 나노 5000mAh</span><span class="hit-meta">A1665, 5,000mAh, 약 19Wh</span></span>
+    <span class="hit-state pass">예</span>
+  </button></li><li hidden><button class="hit" type="button" data-pick="BPD006bt">
+    <span class="hit-main"><span class="hit-name">벨킨 Qi2 15W 5000mAh</span><span class="hit-meta">BPD006bt, 5,000mAh, 약 19Wh</span></span>
+    <span class="hit-state pass">예</span>
+  </button></li></ul>
+    <button class="more-btn" type="button" data-all>나머지 16개 보기</button></section>
+    <footer class="src" id="footer">출처: GenRank.com, 2026년 12월 27일 주까지 4주간 AI 6곳의 답변<br>
+    답변 216개는 2026년 10월 25일 주부터 10주간 직접 집계, 30,000mAh 이상을 100Wh 초과로 추정
+    <div class="src-links">
+      <a href="https://www.safetykorea.kr/recall/recallBoard" target="_blank" rel="noopener">제품안전정보센터 리콜</a>
+      <a href="https://www.wikitree.co.kr/articles/1169823" target="_blank" rel="noopener">항공사 리콜 목록 보도</a>
+      <a href="https://www.news1.kr/industry/general-industry/6404340" target="_blank" rel="noopener">100Wh 기준 보도</a>
+      <span>자료 확인일 2026년 12월 31일</span>
+    </div>
+    <div class="src-final">최종 결정은 항공사와 보안검색에서 합니다.</div></footer>
+  </div></div>
 <script type="module">
 
 
-const data = {"asOf":"2026-12-31","sources":{"recall":"https://www.safetykorea.kr/recall/recallBoard","airlineList":"https://www.wikitree.co.kr/articles/1169823","rule100Wh":"https://www.news1.kr/industry/general-industry/6404340","chinaDomestic":"https://www.caac.gov.cn/xwzx/mhyw/art/2025/art_912097263.html","genrank":{"week":"2026-12-27","survey":{"from":"2026-10-25","weeks":10,"answers":216,"over100Wh":27},"credit":"출처: GenRank.com","best":"https://www.genrank.com/ko-kr/q/power-banks-ko","value":"https://www.genrank.com/ko-kr/q/chargers-power-banks-offer-value-ko","magnetic":"https://www.genrank.com/ko-kr/q/electronics-power-best-general"}},"rule":{"from":"2027-01-01","maxWh":100,"maxCount":2},"airlines":["대한항공","제주항공","진에어","트리니티항공","에어부산","에어서울","이스타항공","에어프레미아","에어로케이항공","파라타항공","일본항공","전일본공수","싱가포르항공","에바항공"],"recalls":[{"uid":"10023056","brand":"누아트","models":["NAT 10000 BATTERY"],"kc":["XU103167-25017"],"date":"2026-11-02","airlineListed":false,"batch":"2025년 7~12월 생산분 중 라벨의 별도표기 제조자가 Dongguan Ganna Electronic Technology인 제품"},{"uid":"10023052","brand":"MOZON","models":["ICN-MP36-10K"],"kc":["XU102308-20002"],"date":"2026-10-29","airlineListed":false,"batch":null},{"uid":"10022503","brand":"보바","models":["VA-111"],"kc":["ZU101393-23001"],"date":"2026-07-24","airlineListed":true,"batch":null},{"uid":"10022297","brand":"머레이","models":["21700 5000mAh","21700","MW-DOC"],"kc":["YU101071-20003A"],"date":"2026-02-26","airlineListed":true,"batch":null},{"uid":"10022115","brand":"팬톤","models":["PBP-100"],"kc":["XU102998-24007"],"date":"2025-12-24","airlineListed":true,"batch":"2025년 9월 1일~10월 31일 제조분"},{"uid":"10022003","brand":"크레앙","models":["CREBATHT"],"kc":["XU101030-19014"],"date":"2025-12-11","airlineListed":false,"batch":null},{"uid":"10021858","brand":"벨킨","models":["BPB002"],"kc":["XU100557-20013A"],"date":"2025-11-24","airlineListed":false,"batch":null},{"uid":"10021490","brand":"샤오미","models":["PB2030MI"],"kc":["YU101100-24003"],"date":"2025-10-13","airlineListed":true,"batch":"2024년 8~9월 제조분 중 일부(제조번호로 확인)","checkUrl":"https://www.mi.com/kr/support/safety-notice/"},{"uid":"10021263","brand":"앤커","models":["A1642"],"kc":["XU100306-23017A"],"date":"2025-07-31","airlineListed":true,"batch":null},{"uid":"10020850","brand":"단미","models":["Pebble"],"kc":["XU101536-19002"],"date":"2024-12-12","airlineListed":true,"batch":null},{"uid":"10020823","brand":"벨킨","models":["BPD005"],"kc":["XU100557-23031A"],"date":"2024-10-30","airlineListed":false,"batch":null},{"uid":"10020541","brand":"두인","models":["JTS-PB100"],"kc":["XU102972-22001"],"date":"2024-09-11","airlineListed":true,"batch":null},{"uid":"10020484","brand":"이케아","models":["E2038","70559612"],"kc":["XU102541-23004"],"date":"2024-07-17","airlineListed":true,"batch":"생산주차 스탬프 2313, 2316, 2318, 2319"},{"uid":"10020484","brand":"이케아","models":["E2037","30501270"],"kc":["XU102541-23003"],"date":"2024-07-17","airlineListed":true,"batch":"생산주차 스탬프 2318, 2319, 2322"},{"uid":"10020111","brand":"앤커","models":["A1112011"],"kc":["YU101253-22001"],"date":"2024-06-25","airlineListed":false,"batch":null},{"uid":"10020059","brand":"신지모루","models":["SPB_PWBK_MGSF"],"kc":["XU102868-23009A"],"date":"2024-04-01","airlineListed":true,"batch":null},{"uid":"10020005","brand":"KLIFE","models":["1260100-1P3S","KRAP13"],"kc":["YU10903-21002"],"date":"2024-02-29","airlineListed":true,"batch":null},{"uid":"10019800","brand":"피스넷","models":["PISnet Bottle"],"kc":["XU101146-18003"],"date":"2023-12-12","airlineListed":false,"batch":null},{"uid":"10019668","brand":"레노버","models":["40ALLG2WWW"],"kc":["XU102589-21001A"],"date":"2023-09-12","airlineListed":false,"batch":"공표문에 대상 기간이 따로 있음(기간은 레노버에 확인)"},{"uid":"10018951","brand":"로이체","models":["HKD-44"],"kc":["ZU10917-18001"],"date":"2023-02-28","airlineListed":false,"batch":null},{"uid":"10018952","brand":"JTC","models":["JTC-H1"],"kc":["YU10944-20001"],"date":"2023-02-28","airlineListed":true,"batch":null},{"uid":"10018953","brand":"인테코에이티","models":["21700-5000mAh","21700"],"kc":["YU10944-20002"],"date":"2023-02-28","airlineListed":false,"batch":null}],"products":[{"name":"알로코리아 3007PD","models":["3007PD","allo3007PD"],"mah":30000,"wh":111,"shopSays":"기내반입가능","whSource":"https://search.danawa.com/?query=%EC%95%8C%EB%A1%9C%EC%BD%94%EB%A6%AC%EC%95%84+30000mAh","ai":[["value",3]]},{"name":"엑티몬 65W PD 30000mAh","models":[],"mah":30000,"ai":[["value",1]]},{"name":"앤커 프라임 26250mAh 300W","models":["A110A"],"mah":26250,"wh":99.75,"whSource":"https://www.anker.com/products/a110a-anker-prime-26k-300w-power-bank","ai":[["best",4]]},{"name":"앤커 프라임 737 27650mAh","models":[],"mah":27650,"ai":[["best",1]]},{"name":"INIU 25600mAh","models":[],"mah":25600,"ai":[["value",1]]},{"name":"앤커 랩탑 파워뱅크 25000mAh","models":["A1695"],"mah":25000,"ai":[["best",7]]},{"name":"유그린 PB722","models":["PB722"],"mah":24324,"ai":[["best",1]]},{"name":"삼성 20000mAh 45W","models":["EB-P4520"],"mah":20000,"ai":[["best",7],["value",7]]},{"name":"샤오미 33W 20000mAh 일체형","models":["PB2030MI"],"mah":20000,"ai":[["value",1]]},{"name":"보바 20000mAh","models":["VA-121"],"mah":20000,"ai":[["best",1],["value",3]]},{"name":"보바 그립 20000mAh","models":["VA-123"],"mah":20000,"ai":[["best",1]]},{"name":"앤커 파워뱅크 20000mAh 87W","models":["A1118"],"mah":20000,"ai":[["best",1]]},{"name":"알로코리아 20000mAh","models":["1000iQCPD"],"mah":20000,"ai":[["best",1]]},{"name":"아트뮤 Qi2 25W 10000mAh","models":["QB610"],"mah":10000,"ai":[["best",3],["magnetic",5]]},{"name":"앤커 맥고 10000mAh 30W","models":["A1664"],"mah":10000,"ai":[["best",2],["value",1],["magnetic",5]]},{"name":"벨킨 Qi2 15W 10000mAh","models":["BPD008bt"],"mah":10000,"ai":[["magnetic",6]]},{"name":"앤커 나노 10000mAh 30W","models":["A1259"],"mah":10000,"ai":[["value",1]]},{"name":"샤오미 10000mAh 22.5W","models":["P15ZM"],"mah":10000,"ai":[["value",2]]},{"name":"티앤알 10000mAh","models":["P-10000A"],"mah":10000,"ai":[["value",2]]},{"name":"유그린 맥플로웨어 10000mAh","models":["PB570"],"mah":10000,"ai":[["magnetic",1]]},{"name":"앤커 맥고 나노 5000mAh","models":["A1665"],"mah":5000,"ai":[["best",1]]},{"name":"벨킨 Qi2 15W 5000mAh","models":["BPD006bt"],"mah":5000,"ai":[["magnetic",1]]}]};
+const data = {"asOf":"2026-12-31","sources":{"recall":"https://www.safetykorea.kr/recall/recallBoard","airlineList":"https://www.wikitree.co.kr/articles/1169823","rule100Wh":"https://www.news1.kr/industry/general-industry/6404340","chinaDomestic":"https://www.caac.gov.cn/xwzx/mhyw/art/2025/art_912097263.html","genrank":{"week":"2026-12-27","survey":{"from":"2026-10-25","weeks":10,"answers":216,"over100Wh":27},"credit":"출처: GenRank.com","best":"https://www.genrank.com/ko-kr/q/power-banks-ko","value":"https://www.genrank.com/ko-kr/q/chargers-power-banks-offer-value-ko","magnetic":"https://www.genrank.com/ko-kr/q/electronics-power-best-general"}},"rule":{"from":"2027-01-01","maxWh":100,"maxCount":2},"airlines":["대한항공","제주항공","진에어","트리니티항공","에어부산","에어서울","이스타항공","에어프레미아","에어로케이항공","파라타항공","일본항공","전일본공수","싱가포르항공","에바항공"],"recalls":[{"uid":"10023056","brand":"누아트","models":["NAT 10000 BATTERY"],"kc":["XU103167-25017"],"date":"2026-11-02","airlineListed":false,"batch":"2025년 7~12월 생산분 중 라벨의 별도표기 제조자가 Dongguan Ganna Electronic Technology인 제품"},{"uid":"10023052","brand":"MOZON","models":["ICN-MP36-10K"],"kc":["XU102308-20002"],"date":"2026-10-29","airlineListed":false,"batch":null},{"uid":"10022503","brand":"보바","models":["VA-111"],"kc":["ZU101393-23001"],"date":"2026-07-24","airlineListed":true,"batch":null},{"uid":"10022297","brand":"머레이","models":["21700 5000mAh","21700","MW-DOC"],"kc":["YU101071-20003A"],"date":"2026-02-26","airlineListed":true,"batch":null},{"uid":"10022115","brand":"팬톤","models":["PBP-100"],"kc":["XU102998-24007"],"date":"2025-12-24","airlineListed":true,"batch":"2025년 9월 1일~10월 31일 제조분"},{"uid":"10022003","brand":"크레앙","models":["CREBATHT"],"kc":["XU101030-19014"],"date":"2025-12-11","airlineListed":false,"batch":null},{"uid":"10021858","brand":"벨킨","models":["BPB002"],"kc":["XU100557-20013A"],"date":"2025-11-24","airlineListed":false,"batch":null},{"uid":"10021490","brand":"샤오미","models":["PB2030MI"],"kc":["YU101100-24003"],"date":"2025-10-13","airlineListed":true,"batch":"2024년 8~9월 제조분 중 일부(제조번호로 확인)","checkUrl":"https://www.mi.com/kr/support/safety-notice/"},{"uid":"10021263","brand":"앤커","models":["A1642"],"kc":["XU100306-23017A"],"date":"2025-07-31","airlineListed":true,"batch":null},{"uid":"10020850","brand":"단미","models":["Pebble"],"kc":["XU101536-19002"],"date":"2024-12-12","airlineListed":true,"batch":null},{"uid":"10020823","brand":"벨킨","models":["BPD005"],"kc":["XU100557-23031A"],"date":"2024-10-30","airlineListed":false,"batch":null},{"uid":"10020541","brand":"두인","models":["JTS-PB100"],"kc":["XU102972-22001"],"date":"2024-09-11","airlineListed":true,"batch":null},{"uid":"10020484","brand":"이케아","models":["E2038","70559612"],"kc":["XU102541-23004"],"date":"2024-07-17","airlineListed":true,"batch":"생산주차 스탬프 2313, 2316, 2318, 2319"},{"uid":"10020484","brand":"이케아","models":["E2037","30501270"],"kc":["XU102541-23003"],"date":"2024-07-17","airlineListed":true,"batch":"생산주차 스탬프 2318, 2319, 2322"},{"uid":"10020111","brand":"앤커","models":["A1112011"],"kc":["YU101253-22001"],"date":"2024-06-25","airlineListed":false,"batch":null},{"uid":"10020059","brand":"신지모루","models":["SPB_PWBK_MGSF"],"kc":["XU102868-23009A"],"date":"2024-04-01","airlineListed":true,"batch":null},{"uid":"10020005","brand":"KLIFE","models":["1260100-1P3S","KRAP13"],"kc":["YU10903-21002"],"date":"2024-02-29","airlineListed":true,"batch":null},{"uid":"10019800","brand":"피스넷","models":["PISnet Bottle"],"kc":["XU101146-18003"],"date":"2023-12-12","airlineListed":false,"batch":null},{"uid":"10019668","brand":"레노버","models":["40ALLG2WWW"],"kc":["XU102589-21001A"],"date":"2023-09-12","airlineListed":false,"batch":"공표문에 대상 기간이 따로 있음(기간은 레노버에 확인)"},{"uid":"10018951","brand":"로이체","models":["HKD-44"],"kc":["ZU10917-18001"],"date":"2023-02-28","airlineListed":false,"batch":null},{"uid":"10018952","brand":"JTC","models":["JTC-H1"],"kc":["YU10944-20001"],"date":"2023-02-28","airlineListed":true,"batch":null},{"uid":"10018953","brand":"인테코에이티","models":["21700-5000mAh","21700"],"kc":["YU10944-20002"],"date":"2023-02-28","airlineListed":false,"batch":null}],"products":[{"name":"알로코리아 3007PD","models":["3007PD","allo3007PD"],"mah":30000,"wh":111,"shopSays":"기내반입가능","whSource":"https://search.danawa.com/?query=%EC%95%8C%EB%A1%9C%EC%BD%94%EB%A6%AC%EC%95%84+30000mAh","ai":[["value",3]]},{"name":"엑티몬 65W PD 30000mAh","models":[],"mah":30000,"ai":[["value",1]]},{"name":"앤커 프라임 26250mAh 300W","models":["A110A"],"mah":26250,"wh":99.75,"whSource":"https://www.anker.com/products/a110a-anker-prime-26k-300w-power-bank","ai":[["best",4]]},{"name":"앤커 프라임 737 27650mAh","models":[],"mah":27650,"ai":[["best",1]]},{"name":"INIU 25600mAh","models":[],"mah":25600,"ai":[["value",1]]},{"name":"앤커 랩탑 파워뱅크 25000mAh","models":["A1695"],"mah":25000,"ai":[["best",7]]},{"name":"유그린 PB722","models":["PB722"],"mah":24324,"ai":[["best",1]]},{"name":"삼성 20000mAh 45W","models":["EB-P4520"],"mah":20000,"ai":[["best",7],["value",7]]},{"name":"샤오미 33W 20000mAh 일체형","models":["PB2030MI"],"mah":20000,"ai":[["value",1]]},{"name":"보바 20000mAh","models":["VA-121"],"mah":20000,"ai":[["best",1],["value",3]]},{"name":"보바 그립 20000mAh","models":["VA-123"],"mah":20000,"ai":[["best",1]]},{"name":"앤커 파워뱅크 20000mAh 87W","models":["A1118"],"mah":20000,"ai":[["best",1]]},{"name":"알로코리아 20000mAh","models":["1000iQCPD"],"mah":20000,"ai":[["best",1]]},{"name":"아트뮤 Qi2 25W 10000mAh","models":["QB610"],"mah":10000,"ai":[["best",3],["magnetic",5]]},{"name":"앤커 맥고 10000mAh 30W","models":["A1664"],"mah":10000,"ai":[["best",2],["value",1],["magnetic",5]]},{"name":"벨킨 Qi2 15W 10000mAh","models":["BPD008bt"],"mah":10000,"ai":[["magnetic",6]]},{"name":"앤커 나노 10000mAh 30W","models":["A1259"],"mah":10000,"ai":[["value",1]]},{"name":"샤오미 10000mAh 22.5W","models":["P15ZM"],"mah":10000,"ai":[["value",2]]},{"name":"티앤알 10000mAh","models":["P-10000A"],"mah":10000,"ai":[["value",2]]},{"name":"유그린 맥플로웨어 10000mAh","models":["PB570"],"mah":10000,"ai":[["magnetic",1]]},{"name":"앤커 맥고 나노 5000mAh","models":["A1665"],"mah":5000,"ai":[["best",1]]},{"name":"벨킨 Qi2 15W 5000mAh","models":["BPD006bt"],"mah":5000,"ai":[["magnetic",1]]},{"name":"삼성 10000mAh 25W","models":["EB-P3400"],"mah":10000,"ai":[]},{"name":"삼성 마그넷 무선 5000mAh","models":["EB-U2500"],"mah":5000,"ai":[]},{"name":"앤커 나노 10000mAh 45W","models":["A1638"],"mah":10000,"ai":[]},{"name":"앤커 파워뱅크 20000mAh 87W (A1383)","models":["A1383"],"mah":20000,"ai":[]},{"name":"앤커 맥고 Qi2 10000mAh","models":["A1654"],"mah":10000,"ai":[]},{"name":"벨킨 Qi2 25W 10000mAh","models":["BPD022"],"mah":10000,"ai":[]},{"name":"벨킨 울트라차지 프로 10000mAh","models":["BPD014"],"mah":10000,"ai":[]},{"name":"벨킨 부스트차지 초슬림 10000mAh","models":["BPD015"],"mah":10000,"ai":[]},{"name":"벨킨 부스트차지 슬림 5000mAh","models":["BPD010"],"mah":5000,"ai":[]},{"name":"벨킨 부스트차지 15W 10000mAh","models":["BPB011","BPB011bt"],"mah":10000,"ai":[]},{"name":"아트뮤 Qi2 초슬림 5000mAh","models":["QB310"],"mah":5000,"ai":[]},{"name":"베이스어스 케어셀 10000mAh","models":["FM11"],"mah":10000,"ai":[]},{"name":"모루이 20000mAh","models":["MT-65"],"mah":20000,"ai":[]}]};
 
 const norm = (s) => String(s ?? '').toUpperCase().replace(/[^\p{L}\p{N}]/gu, '');
 // 인증번호 끝의 A는 자료마다 붙기도 빠지기도 해서 떼고 비교한다.
@@ -257,162 +900,566 @@ function judge({ model, kc, wh, mah, count = 1, inBatch, airline, chinaDomestic 
 
 
 
-const WORD = { no: '반입 불가', check: '확인 필요', pass: '반입 조건 충족' };
+const YN = { pass: '예', no: '아니오', check: '확인 필요' };
+const VERDICT_TITLE = { pass: '반입 가능', no: '반입 불가', check: '확인 필요' };
+const VERDICT_SAY = { pass: '기내에 들고 탈 수 있음', no: '기내에 들고 탈 수 없음', check: '추가 확인 후 판단 가능' };
 const ASKED = { best: '가장 좋은 제품 질문', value: '가성비 질문', magnetic: '무선 제품 질문' };
 const PROOF = { rule100Wh: '100Wh 기준 보도', recall: '정부 리콜 공표', chinaDomestic: '중국 민항국 공지' };
 const RANK = { no: 0, check: 1, pass: 2 };
 const survey = data.sources.genrank.survey;
-const SCALE = 150, SHORT = 7;
+const SCALE = 150, SHORT = 6;
+const CHEV_R = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-// 숫자는 굵게, 단위는 가늘게
 const units = (s) => esc(s).replace(/(\d[\d.]*)(mAh|Wh)/g, (_, n, u) => `<b>${(+n).toLocaleString('ko-KR')}</b>${u}`);
 const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
 const whOf = (wh, mah) => wh ?? (mah ? mah * 3.7 / 1000 : 0);
 const day = (iso) => iso.split('-').map((n, i) => +n + '년월일'[i]).join(' ');
 
-const valuesOf = (p) => ({ model: p.models[0] ?? p.name, mah: p.mah.toLocaleString('ko-KR'), wh: p.wh ?? '', kc: '' });
+const items = [
+  ...data.products.map((p) => ({ name: p.name, key: p.models[0] ?? p.name, models: p.models, mah: p.mah, wh: p.wh, ai: p.ai })),
+  ...data.recalls
+    .filter((r) => !data.products.some((p) => p.models.some((m) => r.models.includes(m))))
+    .map((r) => ({ name: `${r.brand} ${r.models[0]}`, key: r.models[0], models: r.models, recall: true, ai: [] })),
+];
 
-// 막대 색은 용량 판정만 따른다. 리콜로 막힌 작은 배터리가 100Wh를 넘은 것처럼 보이면 안 된다.
-const bar = (r, wh) => `<div class="bar"><i class="${r.reasons[1][0]}" style="width:${Math.min(100, wh / SCALE * 100)}%"></i></div>`;
-const scale = '<div class="scale"><span>100Wh</span></div>';
+// AI가 추천한 보조배터리 목록은 GenRank 집계(ai)가 있는 제품만 포함한다.
+const aiShown = items
+  .filter((x) => !x.recall && x.ai.length > 0)
+  .sort((a, b) => whOf(b.wh, b.mah) - whOf(a.wh, a.mah));
 
-function result(r, { wh, mah } = {}) {
-  const proof = ([, , key]) => (key ? `<br>${link(data.sources[key], PROOF[key])}` : '');
-  const size = whOf(wh ?? (mah ? undefined : r.product?.wh), mah ?? r.product?.mah);
-  const open = r.reasons.filter(([v]) => v !== 'pass').sort((a, b) => RANK[a[0]] - RANK[b[0]]);
-  const [main, ...others] = open.length ? open : [['pass', r.reasons.map((x) => x[1]).reverse().join(', ')]];
-  return `<p class="verdict ${r.verdict}">${WORD[r.verdict]}</p>
-    <p class="reason">${units(main[1])}${proof(main)}</p>
-    ${others.length ? `<ul class="others">${others.map((x) => `<li>${units(x[1])}${proof(x)}</li>`).join('')}</ul>` : ''}
-    <p>위탁 수하물로${r.verdict === 'no' ? '도' : '는'} 부칠 수 없음</p>
-    ${size ? `<div class="gauge">${scale}${bar(r, size)}</div>` : ''}`;
+function hitRow(x, trip, hidden = false) {
+  const v = judge({ model: x.key, ...trip }).verdict;
+  const approxWh = x.recall ? '' : (x.wh ? `${x.wh}Wh` : `약 ${Math.round(whOf(x.wh, x.mah))}Wh`);
+  const meta = x.recall
+    ? '리콜 대상'
+    : esc([x.models[0], `${x.mah.toLocaleString('ko-KR')}mAh`, approxWh].filter(Boolean).join(', '));
+  return `<li${hidden ? ' hidden' : ''}><button class="hit" type="button" data-pick="${esc(x.key)}">
+    <span class="hit-main"><span class="hit-name">${esc(x.name)}</span><span class="hit-meta">${meta}</span></span>
+    <span class="hit-state ${v}">${YN[v]}</span>
+  </button></li>`;
 }
 
-const askLabel = '<p class="verdict">라벨 확인</p><p class="reason">모델명과 용량을 적어 주세요.</p>';
+function aiListHtml(trip, all = false) {
+  return `
+    <p class="ai-kicker">AI 답변 <b>${survey.answers}</b>개 중 <b>${survey.over100Wh}</b>개가 100Wh 넘는 제품 언급</p>
+    <h2 class="ai-title">AI가 추천한 보조배터리</h2>
+    <p class="ai-sub">100Wh 초과 추천 <b>${survey.over100Wh}</b>개, 주의 없음 13개, 누르면 바로 조건 확인</p>
+    <ul class="ai-list">${aiShown.map((x, idx) => hitRow(x, trip, !all && idx >= SHORT)).join('')}</ul>
+    <button class="more-btn" type="button" data-all>${all ? '접기' : `나머지 ${aiShown.length - SHORT}개 보기`}</button>`;
+}
 
-// 리콜이 하나로 좁혀졌고 일부 제조분만 대상일 때만 묻는다.
+function footerHtml() {
+  return `${esc(data.sources.genrank.credit)}, ${day(data.sources.genrank.week)} 주까지 4주간 AI 6곳의 답변<br>
+    답변 ${survey.answers}개는 ${day(survey.from)} 주부터 ${survey.weeks}주간 직접 집계, 30,000mAh 이상을 100Wh 초과로 추정
+    <div class="src-links">
+      ${link(data.sources.recall, '제품안전정보센터 리콜')}
+      ${link(data.sources.airlineList, '항공사 리콜 목록 보도')}
+      ${link(data.sources.rule100Wh, '100Wh 기준 보도')}
+      <span>자료 확인일 ${day(data.asOf)}</span>
+    </div>
+    <div class="src-final">최종 결정은 항공사와 보안검색에서 합니다.</div>`;
+}
+
 const batchOf = (r) => (r.recalls.length === 1 && r.recalls[0].batch ? r.recalls[0] : null);
-const batchForm = (recall) => (!recall ? '' : `<fieldset class="batch"><legend>리콜 제조분 해당 여부</legend>
+
+function batchForm(recall, batch = '') {
+  if (!recall) return '';
+  return `<div class="cond-card">
+    <b>리콜 제조분 해당 여부</b>
     <p>${esc(recall.batch)}</p>
-    ${recall.checkUrl ? link(recall.checkUrl, `${recall.brand} 제조번호 조회`) : ''}
-    <div>${[['', '모름'], ['yes', '해당'], ['no', '해당 없음']].map(([v, t]) => `<label><input type="radio" name="batch" value="${v}"${v ? '' : ' checked'}>${t}</label>`).join('')}</div>
-  </fieldset>`);
+    ${recall.checkUrl ? `<a class="cond-link" href="${esc(recall.checkUrl)}" target="_blank" rel="noopener">${esc(recall.brand)} 제조번호 조회 ↗</a>` : ''}
+    <div class="seg seg-3" role="group" aria-label="리콜 제조분 해당 여부">
+      ${[['', '모름'], ['yes', '해당'], ['no', '해당 없음']].map(([v, label]) => `<button class="seg-btn" type="button" data-batch="${v}" aria-pressed="${batch === v}">${label}</button>`).join('')}
+    </div>
+    ${batch === 'no' ? '<div class="cond-note">같은 모델명이라 항공사 기준 확인 전까지 확인 필요로 표시</div>' : ''}
+  </div>`;
+}
 
 const facts = (p) => (!p ? '' : `
     ${p.ai.map(([q, n]) => `<div><dt>${link(data.sources.genrank[q], ASKED[q])}의 AI 답변</dt><dd><b>24</b>개 중 <b>${n}</b>개에 나옴</dd></div>`).join('')}
     ${p.shopSays ? `<div><dt>${link(p.whSource, '다나와 상품 정보')}</dt><dd>${esc(p.shopSays)}</dd></div>` : ''}`);
 
-function list(trip, picked, all) {
-  const rows = data.products.map((q, i) => ({ q, i, r: judge({ model: valuesOf(q).model, ...trip }) }))
-    .sort((x, y) => RANK[x.r.verdict] - RANK[y.r.verdict] || whOf(y.q.wh, y.q.mah) - whOf(x.q.wh, x.q.mah));
-  const n = (v) => rows.filter((x) => x.r.verdict === v).length;
-  return `<h2>AI가 추천한 보조배터리</h2>
-    <p><b>${rows.length}</b>개 중 반입 불가 <b>${n('no')}</b>개, 확인 필요 <b>${n('check')}</b>개</p>
-    <p>AI 답변 <b>${survey.answers}</b>개 중 <b>${survey.over100Wh}</b>개가 100Wh 넘는 제품 언급</p>${scale}
-    <ul class="rows">${rows.map(({ q, i, r }, at) => `<li${!all && at >= SHORT ? ' hidden' : ''}><button class="row" type="button" data-i="${i}" aria-current="${picked === i}">
-      <span class="head"><span class="name">${esc(q.name)}</span><span class="state ${r.verdict}">${r.verdict === 'pass' ? units(`${q.wh ?? `약 ${Math.round(whOf(q.wh, q.mah))}`}Wh`) : WORD[r.verdict]}</span></span>
-      ${bar(r, whOf(q.wh, q.mah))}</button></li>`).join('')}</ul>
-    <button class="more" type="button">${all ? '접기' : `나머지 ${rows.length - SHORT}개 보기`}</button>`;
+function tipsOf(r, count = 1) {
+  if (r.verdict === 'pass') {
+    return {
+      heading: '공항 가기 전 유의사항',
+      rows: [
+        ['단자는 절연테이프로 미리 밀봉', '개별 지퍼백 또는 보호 파우치 보관도 가능'],
+        ['직접 소지, 선반 보관 및 충전 금지', '머리 위 선반 불가, 앞좌석 주머니에 보관'],
+        ['라벨 용량 선명, 외관 파손 없음 확인', '글씨가 지워지면 현장에서 반입 거절 가능'],
+        ['위탁 수하물(캐리어) 절대 불가', '부치는 짐에 넣으면 보안검색에서 짐 재개봉 필요'],
+      ],
+    };
+  }
+  if (r.verdict === 'no') {
+    const rows = [];
+    if (r.recalls.length) rows.push(['출발 전 제조사 리콜 환불 먼저 확인', '공항에서 폐기되면 환불이나 교환이 어려움']);
+    if (count > data.rule.maxCount) rows.push(['동행자가 있으면 각자 가방에 나누어 소지', `1인당 ${data.rule.maxCount}개 기준, 한 가방에 몰아넣기 불가`]);
+    if (!r.recalls.length && count <= data.rule.maxCount) rows.push(['출발 전이라면 집에 두고 가기', '100Wh 이하(보통 20,000mAh 이하) 제품 준비']);
+    rows.push(['이미 공항이라면 보관소 또는 택배 문의', '시간 여유가 없으면 현장에서 폐기될 수 있음']);
+    rows.push(['위탁 수하물로도 부칠 수 없음', '캐리어에 넣으면 보안검색에서 짐 재개봉 필요']);
+    return { heading: '어떻게 해야 하나요?', rows };
+  }
+  return {
+    heading: '출발 전 확인할 것',
+    rows: [
+      ['본체 라벨의 정격 Wh와 모델명 재확인', '글씨가 흐리거나 지워지면 현장에서 거절 가능'],
+      ['항공사 공식 공지 또는 고객센터 문의', '일부 제조분 리콜과 미등록 항공사는 현장 확인 필요'],
+      ['위탁 수하물(캐리어) 절대 불가', '확인 후 들고 타더라도 반드시 직접 소지'],
+    ],
+  };
+}
+
+function resultScene(r, { modelLabel = '', mah, wh, trip, recall, batch = '', showKc = false, kc = '' } = {}) {
+  const open = r.reasons.filter(([v]) => (r.verdict === 'no' ? v === 'no' : v !== 'pass')).sort((a, b) => RANK[a[0]] - RANK[b[0]]);
+  const reasonItems = open.length ? open : r.reasons.slice().reverse();
+  const reasonHtml = reasonItems
+    .map(([, msg, proofKey]) => `<div>${units(msg)}${proofKey ? ` ${link(data.sources[proofKey], `${PROOF[proofKey]} ↗`)}` : ''}</div>`)
+    .join('');
+
+  const exactWh = wh ?? (r.product?.wh && !mah ? r.product.wh : undefined);
+  const size = whOf(exactWh, mah ?? r.product?.mah);
+  const sizeText = size ? `${exactWh ? '' : '약 '}${exactWh ?? Math.round(size)}Wh` : '';
+  const widthPct = Math.min(100, (size / SCALE) * 100);
+  const capStatus = r.reasons[1][0];
+
+  const modelTitle = r.product
+    ? `${r.product.name}${r.product.models[0] && !norm(r.product.name).includes(norm(r.product.models[0])) ? ` (${r.product.models[0]})` : ''}`
+    : (modelLabel || '목록 외 모델');
+  const tripSummary = `${trip?.airline || '그 외 항공사'}, ${trip?.count ?? 1}개${trip?.chinaDomestic ? ', 중국 국내선' : ''}`;
+
+  const kcHtml = showKc ? `<div class="cond-card">
+    <b>안전인증번호(KC) 입력</b>
+    <p>같은 모델명의 리콜 제품이 여럿이라 라벨의 인증번호로 구분</p>
+    <div class="field"><input id="kc" value="${esc(kc)}" placeholder="예: YU10944-20002" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+  </div>` : '';
+
+  const tips = tipsOf(r, trip?.count ?? 1);
+  const factsHtml = facts(r.product);
+
+  return `
+    <div class="s3-top-wrap ${r.verdict}">
+      <header class="step-top">
+        <div class="bar-row">
+          <button class="back-btn" type="button" data-go="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>조건 수정</button>
+          <span class="step-num muted">3 / 3</span>
+        </div>
+        <div class="prog"><i class="${r.verdict}" style="width:100%"></i></div>
+      </header>
+      <div class="s3-hero">
+        <p class="s3-model">${esc(modelTitle)}</p>
+        <h2 class="s3-verdict ${r.verdict}">${VERDICT_TITLE[r.verdict]}</h2>
+        <p class="s3-say">${VERDICT_SAY[r.verdict]}</p>
+        <div class="s3-reasons">
+          <div>${esc(tripSummary)}</div>
+          ${reasonHtml}
+        </div>
+        ${size ? `<div class="gauge">
+          <div class="g-head"><span>기내 반입 한도 대비</span><strong class="${capStatus === 'no' ? 'no' : ''}">${sizeText}</strong></div>
+          <div class="bar"><i class="${capStatus}" style="width:${widthPct}%"></i></div>
+          <div class="scale"><span>0Wh</span><span class="lim">100Wh</span><span>150Wh</span></div>
+        </div>` : ''}
+      </div>
+    </div>
+    <div class="s3-body">
+      ${kcHtml}
+      ${batchForm(recall, batch)}
+      <h2>${tips.heading}</h2>
+      <ul class="tips">
+        ${tips.rows.map(([b, s], idx) => `<li class="tip"><span class="tip-n ${r.verdict}">0${idx + 1}</span><div><b>${b}</b><span>${s}</span></div></li>`).join('')}
+      </ul>
+      ${factsHtml ? `<dl class="facts">${factsHtml}</dl>` : ''}
+      <p class="helper" style="margin-top:14px">최종 결정은 항공사와 보안검색에서 합니다.</p>
+    </div>
+    <div class="s-foot">
+      <button class="cta secondary" type="button" id="restart">다른 보조배터리 확인</button>
+    </div>`;
 }
 
 function page() {
-  const lead = data.products[0], v = valuesOf(lead), trip = { airline: data.airlines[0], count: 1 };
-  const input = (name, label, placeholder, unit = '', mode = 'text') => `<label><span>${label}</span><input name="${name}" value="${esc(v[name])}" inputmode="${mode}" placeholder="${placeholder}" autocomplete="off" autocapitalize="off" spellcheck="false"><span>${unit}</span></label>`;
+  const defaultTrip = { airline: data.airlines[0], count: 1 };
   return `
-  <header class="top"><h1>보조배터리 기내 반입 확인</h1><small>${day(data.rule.from)} 기준</small></header>
-  <section class="answer">
-    <p class="small from">AI가 추천한 제품</p><h2 class="title">${esc(lead.name)}</h2>
-    <div class="pack">
-      ${input('model', '모델명', '라벨에 적힌 모델명')}
-      ${input('mah', '용량', '예: 10,000', 'mAh', 'decimal')}
-      ${input('wh', '정격', '없으면 비움', 'Wh', 'decimal')}
-      ${input('kc', '인증번호', '없으면 비움')}
+  <section class="scene" id="scene1" aria-label="1단계 모델명 입력">
+    <header class="step-top">
+      <div class="bar-row"><span class="brand-txt">보조배터리 기내 반입 확인</span><span class="step-num">1 / 3</span></div>
+      <div class="prog"><i style="width:33.3%"></i></div>
+    </header>
+    <div class="s1-main">
+      <h1 class="s-title">가져갈 보조배터리<br>모델명 입력</h1>
+      <p class="s-desc">본체 뒷면 라벨의 영문과 숫자 기준 (${day(data.rule.from)})</p>
+      <div class="field">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" placeholder="예: EB-P3400, 3007PD" aria-label="모델명" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next">
+        <button class="clear-btn" type="button" id="clearQ" aria-label="입력 지우기" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="s1Dynamic">
+        <div class="examples">
+          <span>예시</span>
+          <button class="ex-link" type="button" data-pick="EB-P3400">EB-P3400</button>
+          <button class="ex-link" type="button" data-pick="3007PD">3007PD</button>
+          <button class="ex-link" type="button" data-pick="PB2030MI">PB2030MI</button>
+        </div>
+        <button class="alt-btn" type="button" data-cap-on>모델명을 모르면 용량(mAh)으로 확인 ${CHEV_R}</button>
+      </div>
     </div>
-    <div class="result" aria-live="polite">${result(judge({ model: v.model, mah: lead.mah, wh: lead.wh, ...trip }), lead)}</div>
-    <div class="ask"></div>
-    <dl class="facts">${facts(lead)}</dl>
+    <div class="s-foot">
+      <button class="cta" type="button" id="toS2" disabled>다음</button>
+      <a class="scroll-hint" href="#aiList"><span>AI 추천 ${survey.answers}개 중 <b>${survey.over100Wh}개</b> 100Wh 초과</span><span>목록 보기 ↓</span></a>
+    </div>
   </section>
-  <section><form class="trip"><h2>여행 조건</h2>
-    <label><span class="small">항공사</span><select name="airline">${data.airlines.map((a) => `<option>${esc(a)}</option>`).join('')}<option value="">그 외 항공사</option></select></label>
-    <label><span class="small">가져갈 개수</span><select name="count">${[1, 2, 3, 4].map((n) => `<option value="${n}">${n}개</option>`).join('')}</select></label>
-    <label class="tick"><input type="checkbox" name="china">중국 국내선도 탑승</label>
-    <label class="tick" hidden><input type="checkbox" name="ccc">제품에 CCC 인증 표시 있음</label>
-  </form></section>
-  <section class="list">${list(trip, 0, false)}</section>
-  <footer class="src">${esc(data.sources.genrank.credit)}, ${day(data.sources.genrank.week)} 주까지 4주간 AI 6곳의 답변<br>
-    답변 ${survey.answers}개는 ${day(survey.from)} 주부터 ${survey.weeks}주간 직접 집계, 30,000mAh 이상을 100Wh 초과로 추정<br>
-    ${link(data.sources.recall, '제품안전정보센터 리콜')}, ${link(data.sources.airlineList, '항공사 리콜 목록 보도')}, ${link(data.sources.rule100Wh, '100Wh 기준 보도')}<br>
-    자료 확인일 ${day(data.asOf)}<br>최종 결정은 항공사와 보안검색에서 합니다.</footer>
-  <div class="cta"><button type="button">내 보조배터리로 확인</button></div>`;
+
+  <section class="scene" id="scene2" aria-label="2단계 비행 조건" hidden>
+    <header class="step-top">
+      <div class="bar-row">
+        <button class="back-btn" type="button" data-go="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>이전</button>
+        <span class="step-num">2 / 3</span>
+      </div>
+      <div class="prog"><i style="width:66.6%"></i></div>
+    </header>
+    <div class="s2-main">
+      <span class="picked-tag" id="pickedTag"></span>
+      <h2 class="s-title">비행 조건 확인</h2>
+      <p class="s-desc">기본값 그대로면 바로 결과 확인</p>
+
+      <div class="group">
+        <label class="lbl" for="airline">항공사</label>
+        <div class="select-wrap">
+          <select id="airline">${data.airlines.map((a) => `<option>${esc(a)}</option>`).join('')}<option value="">그 외 항공사</option></select>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <p class="helper">목록에 없으면 '그 외 항공사' 선택</p>
+      </div>
+
+      <div class="group">
+        <span class="lbl">가져갈 개수 (1인 기준)</span>
+        <div class="seg" id="countSeg" role="group" aria-label="가져갈 개수"></div>
+        <p class="helper warn" id="countWarn" hidden>1인 ${data.rule.maxCount}개까지 반입 가능, 동행자가 있으면 각자 가방에 나누어 소지</p>
+      </div>
+
+      <div class="toggle-card">
+        <label class="toggle-row">
+          <span class="toggle-text">
+            <b>중국 국내선도 탑승</b>
+            <span>CCC 표시 없으면 불가, 국제선 환승도 현장 검사 주의</span>
+          </span>
+          <span class="sw">
+            <input type="checkbox" id="china">
+            <span class="sw-track" aria-hidden="true"></span>
+          </span>
+        </label>
+        <div class="ccc-sub" id="cccSub" hidden>
+          <span class="lbl">제품에 CCC 인증 표시가 있나요?</span>
+          <div class="seg seg-3" id="cccSeg" role="group" aria-label="CCC 인증 표시 여부"></div>
+        </div>
+      </div>
+    </div>
+    <div class="s-foot">
+      <button class="cta" type="button" id="toS3">결과 확인</button>
+    </div>
+  </section>
+
+  <section class="scene" id="scene3" aria-label="3단계 판정 결과" hidden></section>
+
+  <div id="belowFold">
+    <div class="band"></div>
+    <section class="ai-sec" id="aiList" aria-label="AI가 추천한 보조배터리">${aiListHtml(defaultTrip, false)}</section>
+    <footer class="src" id="footer">${footerHtml()}</footer>
+  </div>`;
 }
 
 
 
 
 const $ = (s) => document.querySelector(s);
-const field = (n) => $(`.pack [name=${n}]`);
-const num = (s) => parseFloat(s.replace(/,/g, '')) || undefined;
-const trip = $('.trip').elements;
-let picked = 0, all = false, asked = null; // picked: 목록에서 고른 제품 번호, 직접 적는 중이면 null
+const escAttr = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const chevR = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
 
-function fill(values) {
-  for (const n of ['model', 'mah', 'wh', 'kc']) field(n).value = values?.[n] ?? '';
-}
+const state = {
+  scene: 1,
+  q: '',
+  pickKey: null,
+  pickName: '',
+  capMode: false,
+  mah: '',
+  wh: '',
+  airline: data.airlines[0],
+  count: 1,
+  china: false,
+  ccc: '',
+  batch: '',
+  kc: '',
+  all: false,
+};
 
-function draw() {
-  const china = trip.china.checked;
-  trip.ccc.parentElement.hidden = !china;
-  const t = { airline: trip.airline.value, count: +trip.count.value, chinaDomestic: china, ccc: china ? trip.ccc.checked : undefined };
-  const label = { model: field('model').value.trim(), kc: field('kc').value.trim(), wh: num(field('wh').value), mah: num(field('mah').value) };
-
-  let r = judge({ ...label, ...t });
-  const recall = batchOf(r);
-  if (recall !== asked) { // 같은 리콜이면 고른 답과 초점을 지키려고 다시 그리지 않는다.
-    asked = recall;
-    $('.ask').innerHTML = batchForm(recall);
-  }
-  const answer = $('.ask :checked')?.value;
-  if (answer) r = judge({ ...label, ...t, inBatch: answer === 'yes' });
-
-  const empty = !Object.values(label).some(Boolean);
-  $('.from').textContent = picked === null ? '라벨에 적힌 대로 입력' : 'AI가 추천한 제품';
-  $('.title').textContent = picked === null ? '내 보조배터리' : data.products[picked].name;
-  $('.result').innerHTML = empty ? askLabel : result(r, label);
-  $('.facts').innerHTML = facts(r.product);
-  $('.cta').hidden = picked === null && empty;
-  $('.cta button').textContent = picked === null ? '다시 적기' : '내 보조배터리로 확인';
-  $('.list').innerHTML = list(t, picked, all);
-}
-
-function show(index) {
-  picked = index;
-  fill(index === null ? null : valuesOf(data.products[index]));
-  draw();
-  $('.top').scrollIntoView();
-}
-
-$('.pack').addEventListener('input', () => { picked = null; draw(); });
-$('.ask').addEventListener('change', draw);
-$('.trip').addEventListener('input', draw);
-$('.trip').addEventListener('submit', (e) => e.preventDefault());
-$('.list').addEventListener('click', (e) => {
-  const row = e.target.closest('.row');
-  if (row) {
-    show(+row.dataset.i);
-    $(`[data-i="${picked}"]`).focus({ preventScroll: true });
-  } else if (e.target.closest('.more')) {
-    all = !all;
-    draw();
-    $('.more').focus({ preventScroll: true });
-  }
-});
-$('.cta button').addEventListener('click', () => {
-  show(null);
-  field('model').focus({ preventScroll: true });
+const tripObj = () => ({
+  airline: state.airline,
+  count: state.count,
+  chinaDomestic: state.china,
+  ccc: state.china ? (state.ccc === 'yes' ? true : state.ccc === 'no' ? false : undefined) : undefined,
 });
 
-draw(); // 새로 고침 때 브라우저가 되살린 여행 조건에 맞춘다.
+const parseNum = (s) => {
+  const n = parseFloat(String(s ?? '').replace(/,/g, '').trim());
+  return Number.isFinite(n) && n > 0 ? n : undefined;
+};
+
+function go(sceneNum) {
+  state.scene = sceneNum;
+  $('#scene1').hidden = sceneNum !== 1;
+  $('#scene2').hidden = sceneNum !== 2;
+  $('#scene3').hidden = sceneNum !== 3;
+  $('#belowFold').hidden = sceneNum !== 1;
+  render();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function selectItem(item) {
+  state.pickKey = item.key;
+  state.pickName = item.name;
+  state.q = item.key;
+  state.capMode = false;
+  state.mah = '';
+  state.wh = '';
+  state.batch = '';
+  state.kc = '';
+  $('#q').value = item.key;
+  go(2);
+}
+
+function renderScene1() {
+  const raw = state.q.trim();
+  const qn = norm(raw);
+  const exact = qn ? items.find((x) => x.models.some((m) => norm(m) === qn)) : null;
+  const hits = qn ? items.filter((x) => norm(x.name + x.models.join('')).includes(qn)) : [];
+
+  $('#clearQ').hidden = !raw;
+
+  const mahVal = parseNum(state.mah);
+  const whVal = parseNum(state.wh);
+  const needWh = Boolean(mahVal && mahVal > 25000 && mahVal <= 31250);
+
+  const activeId = document.activeElement?.id;
+  const caret = (activeId === 'mah' || activeId === 'wh') ? document.activeElement.selectionStart : null;
+
+  if (state.capMode || (raw && !exact && hits.length === 0)) {
+    $('#s1Dynamic').innerHTML = `<div class="cap-panel">
+      <div class="cap-panel-head">
+        <b>${raw ? '목록에 없는 모델' : '용량으로 바로 확인'}</b>
+        ${state.capMode && !raw ? '<button class="cap-back" type="button" data-cap-off>모델명 입력</button>' : ''}
+      </div>
+      <p>라벨에 적힌 용량(mAh)을 숫자로 입력</p>
+      <label class="field">
+        <input id="mah" inputmode="numeric" value="${escAttr(state.mah)}" placeholder="예: 10,000" aria-label="용량">
+        <span class="unit">mAh</span>
+      </label>
+      <div class="wh-box" id="whBox" ${needWh || whVal ? '' : 'hidden'}>
+        <label for="wh">애매한 구간이라 라벨의 정격 Wh 입력 필요</label>
+        <div class="field">
+          <input id="wh" inputmode="decimal" value="${escAttr(state.wh)}" placeholder="예: 99.75" aria-label="정격 Wh">
+          <span class="unit">Wh</span>
+        </div>
+      </div>
+    </div>`;
+    if ((activeId === 'mah' || activeId === 'wh') && $(`#${activeId}`)) {
+      $(`#${activeId}`).focus({ preventScroll: true });
+      if (caret !== null) $(`#${activeId}`).setSelectionRange(caret, caret);
+    }
+    $('#toS2').disabled = !(mahVal || whVal);
+  } else if (hits.length) {
+    $('#s1Dynamic').innerHTML = `<div class="hits-box">
+      <div class="hits-head"><span>모델을 눌러 선택</span><span>일치 ${hits.length}개</span></div>
+      <ul class="hits-list">${hits.slice(0, 6).map((x) => hitRow(x, tripObj())).join('')}</ul>
+      <button class="other-hit" type="button" data-cap-on><span>여기에 없음, 용량(mAh)으로 확인</span>${chevR}</button>
+    </div>`;
+    $('#toS2').disabled = !exact;
+  } else {
+    $('#s1Dynamic').innerHTML = `
+      <div class="examples">
+        <span>예시</span>
+        <button class="ex-link" type="button" data-pick="EB-P3400">EB-P3400</button>
+        <button class="ex-link" type="button" data-pick="3007PD">3007PD</button>
+        <button class="ex-link" type="button" data-pick="PB2030MI">PB2030MI</button>
+      </div>
+      <button class="alt-btn" type="button" data-cap-on>모델명을 모르면 용량(mAh)으로 확인 ${chevR}</button>`;
+    $('#toS2').disabled = true;
+  }
+
+  $('#aiList').innerHTML = aiListHtml(tripObj(), state.all);
+}
+
+function renderScene2() {
+  const mahVal = parseNum(state.mah);
+  const whVal = parseNum(state.wh);
+  const pickedText = state.pickName
+    ? (state.pickKey && state.pickKey !== state.pickName ? `${state.pickName} (${state.pickKey})` : state.pickName)
+    : `${state.q.trim() || '목록 외 모델'} (${whVal ? `${whVal}Wh` : `${mahVal?.toLocaleString('ko-KR') ?? ''}mAh`})`;
+  $('#pickedTag').textContent = pickedText;
+  $('#airline').value = state.airline;
+
+  $('#countSeg').innerHTML = [1, 2, 3, 4]
+    .map((n) => `<button class="seg-btn" type="button" data-count="${n}" aria-pressed="${state.count === n}">${n}개</button>`)
+    .join('');
+  $('#countWarn').hidden = state.count <= data.rule.maxCount;
+
+  $('#china').checked = state.china;
+  $('#cccSub').hidden = !state.china;
+  $('#cccSeg').innerHTML = [['', '모름'], ['yes', '있음'], ['no', '없음']]
+    .map(([v, label]) => `<button class="seg-btn" type="button" data-ccc="${v}" aria-pressed="${state.ccc === v}">${label}</button>`)
+    .join('');
+}
+
+function renderScene3() {
+  const modelInput = state.pickKey ?? state.q.trim();
+  const mahVal = state.pickKey ? undefined : parseNum(state.mah);
+  const whVal = state.pickKey ? undefined : parseNum(state.wh);
+  const trip = tripObj();
+
+  const base = judge({ model: modelInput, mah: mahVal, wh: whVal, ...trip });
+  const showKc = base.recalls.length > 1 || Boolean(state.kc);
+  const withKc = judge({ model: modelInput, kc: state.kc.trim() || undefined, mah: mahVal, wh: whVal, ...trip });
+  const recall = batchOf(withKc);
+  const r = judge({
+    model: modelInput,
+    kc: state.kc.trim() || undefined,
+    mah: mahVal,
+    wh: whVal,
+    ...trip,
+    inBatch: recall && state.batch ? state.batch === 'yes' : undefined,
+  });
+
+  const activeId = document.activeElement?.id;
+  const caret = activeId === 'kc' ? document.activeElement.selectionStart : null;
+
+  $('#scene3').innerHTML = resultScene(r, {
+    modelLabel: state.q.trim(),
+    mah: mahVal,
+    wh: whVal,
+    trip,
+    recall,
+    batch: state.batch,
+    showKc,
+    kc: state.kc,
+  });
+
+  if (activeId === 'kc' && $('#kc')) {
+    $('#kc').focus({ preventScroll: true });
+    if (caret !== null) $('#kc').setSelectionRange(caret, caret);
+  }
+}
+
+function render() {
+  if (state.scene === 1) renderScene1();
+  else if (state.scene === 2) renderScene2();
+  else renderScene3();
+}
+
+$('#q').addEventListener('input', (e) => {
+  state.q = e.target.value;
+  state.pickKey = null;
+  state.pickName = '';
+  state.batch = '';
+  state.kc = '';
+  renderScene1();
+});
+
+$('#clearQ').addEventListener('click', () => {
+  state.q = '';
+  state.pickKey = null;
+  state.pickName = '';
+  state.capMode = false;
+  state.mah = '';
+  state.wh = '';
+  $('#q').value = '';
+  renderScene1();
+  $('#q').focus();
+});
+
+$('#toS2').addEventListener('click', () => {
+  const qn = norm(state.q.trim());
+  const exact = qn ? items.find((x) => x.models.some((m) => norm(m) === qn)) : null;
+  if (exact) {
+    selectItem(exact);
+    return;
+  }
+  if (parseNum(state.mah) || parseNum(state.wh)) {
+    state.pickKey = null;
+    state.pickName = '';
+    go(2);
+  }
+});
+
+$('#airline').addEventListener('change', (e) => { state.airline = e.target.value; });
+$('#china').addEventListener('change', (e) => {
+  state.china = e.target.checked;
+  if (!state.china) state.ccc = '';
+  renderScene2();
+});
+$('#toS3').addEventListener('click', () => go(3));
+
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'mah') {
+    state.mah = e.target.value;
+    const n = parseNum(state.mah);
+    if (!(n && n > 25000 && n <= 31250) && !parseNum(state.wh)) state.wh = '';
+    renderScene1();
+  } else if (e.target.id === 'wh') {
+    state.wh = e.target.value;
+    renderScene1();
+  } else if (e.target.id === 'kc') {
+    state.kc = e.target.value;
+    renderScene3();
+  }
+});
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.pick) {
+    const found = items.find((x) => x.key === b.dataset.pick);
+    if (found) selectItem(found);
+  } else if ('capOn' in b.dataset) {
+    state.capMode = true;
+    renderScene1();
+    $('#mah')?.focus();
+  } else if ('capOff' in b.dataset) {
+    state.capMode = false;
+    state.mah = '';
+    state.wh = '';
+    renderScene1();
+    $('#q').focus();
+  } else if (b.dataset.go) {
+    go(+b.dataset.go);
+  } else if (b.dataset.count) {
+    state.count = +b.dataset.count;
+    renderScene2();
+  } else if ('ccc' in b.dataset) {
+    state.ccc = b.dataset.ccc;
+    renderScene2();
+  } else if ('batch' in b.dataset) {
+    state.batch = b.dataset.batch;
+    renderScene3();
+  } else if ('all' in b.dataset) {
+    state.all = !state.all;
+    renderScene1();
+  } else if (b.id === 'restart') {
+    state.q = '';
+    state.pickKey = null;
+    state.pickName = '';
+    state.capMode = false;
+    state.mah = '';
+    state.wh = '';
+    state.batch = '';
+    state.kc = '';
+    $('#q').value = '';
+    go(1);
+    $('#q').focus();
+  }
+});
+
+render();
 
 </script>
 </body>
