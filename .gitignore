@@ -1,0 +1,10 @@
+# AI 답변 원문
+data/raw/
+# 작업 기록과 참고 자료
+.agent/
+.claude/
+design/
+mockups/
+genrank-redteam-report.md
+# 비밀값
+.env*

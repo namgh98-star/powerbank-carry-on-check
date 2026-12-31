@@ -1,0 +1,70 @@
+{
+  "asOf": "2026-12-31",
+  "sources": {
+    "recall": "https://www.safetykorea.kr/recall/recallBoard",
+    "airlineList": "https://www.wikitree.co.kr/articles/1169823",
+    "rule100Wh": "https://www.news1.kr/industry/general-industry/6404340",
+    "chinaDomestic": "https://www.caac.gov.cn/xwzx/mhyw/art/2025/art_912097263.html",
+    "genrank": {
+      "week": "2026-12-27",
+      "survey": { "from": "2026-10-25", "weeks": 10, "answers": 216, "over100Wh": 27 },
+      "credit": "출처: GenRank.com",
+      "best": "https://www.genrank.com/ko-kr/q/power-banks-ko",
+      "value": "https://www.genrank.com/ko-kr/q/chargers-power-banks-offer-value-ko",
+      "magnetic": "https://www.genrank.com/ko-kr/q/electronics-power-best-general"
+    }
+  },
+  "rule": { "from": "2027-01-01", "maxWh": 100, "maxCount": 2 },
+  "airlines": [
+    "대한항공", "제주항공", "진에어", "트리니티항공", "에어부산", "에어서울", "이스타항공",
+    "에어프레미아", "에어로케이항공", "파라타항공", "일본항공", "전일본공수", "싱가포르항공", "에바항공"
+  ],
+  "recalls": [
+    { "uid": "10023056", "brand": "누아트", "models": ["NAT 10000 BATTERY"], "kc": ["XU103167-25017"], "date": "2026-11-02", "airlineListed": false, "batch": "2025년 7~12월 생산분 중 라벨의 별도표기 제조자가 Dongguan Ganna Electronic Technology인 제품" },
+    { "uid": "10023052", "brand": "MOZON", "models": ["ICN-MP36-10K"], "kc": ["XU102308-20002"], "date": "2026-10-29", "airlineListed": false, "batch": null },
+    { "uid": "10022503", "brand": "보바", "models": ["VA-111"], "kc": ["ZU101393-23001"], "date": "2026-07-24", "airlineListed": true, "batch": null },
+    { "uid": "10022297", "brand": "머레이", "models": ["21700 5000mAh", "21700", "MW-DOC"], "kc": ["YU101071-20003A"], "date": "2026-02-26", "airlineListed": true, "batch": null },
+    { "uid": "10022115", "brand": "팬톤", "models": ["PBP-100"], "kc": ["XU102998-24007"], "date": "2025-12-24", "airlineListed": true, "batch": "2025년 9월 1일~10월 31일 제조분" },
+    { "uid": "10022003", "brand": "크레앙", "models": ["CREBATHT"], "kc": ["XU101030-19014"], "date": "2025-12-11", "airlineListed": false, "batch": null },
+    { "uid": "10021858", "brand": "벨킨", "models": ["BPB002"], "kc": ["XU100557-20013A"], "date": "2025-11-24", "airlineListed": false, "batch": null },
+    { "uid": "10021490", "brand": "샤오미", "models": ["PB2030MI"], "kc": ["YU101100-24003"], "date": "2025-10-13", "airlineListed": true, "batch": "2024년 8~9월 제조분 중 일부(제조번호로 확인)", "checkUrl": "https://www.mi.com/kr/support/safety-notice/" },
+    { "uid": "10021263", "brand": "앤커", "models": ["A1642"], "kc": ["XU100306-23017A"], "date": "2025-07-31", "airlineListed": true, "batch": null },
+    { "uid": "10020850", "brand": "단미", "models": ["Pebble"], "kc": ["XU101536-19002"], "date": "2024-12-12", "airlineListed": true, "batch": null },
+    { "uid": "10020823", "brand": "벨킨", "models": ["BPD005"], "kc": ["XU100557-23031A"], "date": "2024-10-30", "airlineListed": false, "batch": null },
+    { "uid": "10020541", "brand": "두인", "models": ["JTS-PB100"], "kc": ["XU102972-22001"], "date": "2024-09-11", "airlineListed": true, "batch": null },
+    { "uid": "10020484", "brand": "이케아", "models": ["E2038", "70559612"], "kc": ["XU102541-23004"], "date": "2024-07-17", "airlineListed": true, "batch": "생산주차 스탬프 2313, 2316, 2318, 2319" },
+    { "uid": "10020484", "brand": "이케아", "models": ["E2037", "30501270"], "kc": ["XU102541-23003"], "date": "2024-07-17", "airlineListed": true, "batch": "생산주차 스탬프 2318, 2319, 2322" },
+    { "uid": "10020111", "brand": "앤커", "models": ["A1112011"], "kc": ["YU101253-22001"], "date": "2024-06-25", "airlineListed": false, "batch": null },
+    { "uid": "10020059", "brand": "신지모루", "models": ["SPB_PWBK_MGSF"], "kc": ["XU102868-23009A"], "date": "2024-04-01", "airlineListed": true, "batch": null },
+    { "uid": "10020005", "brand": "KLIFE", "models": ["1260100-1P3S", "KRAP13"], "kc": ["YU10903-21002"], "date": "2024-02-29", "airlineListed": true, "batch": null },
+    { "uid": "10019800", "brand": "피스넷", "models": ["PISnet Bottle"], "kc": ["XU101146-18003"], "date": "2023-12-12", "airlineListed": false, "batch": null },
+    { "uid": "10019668", "brand": "레노버", "models": ["40ALLG2WWW"], "kc": ["XU102589-21001A"], "date": "2023-09-12", "airlineListed": false, "batch": "공표문에 대상 기간이 따로 있음(기간은 레노버에 확인)" },
+    { "uid": "10018951", "brand": "로이체", "models": ["HKD-44"], "kc": ["ZU10917-18001"], "date": "2023-02-28", "airlineListed": false, "batch": null },
+    { "uid": "10018952", "brand": "JTC", "models": ["JTC-H1"], "kc": ["YU10944-20001"], "date": "2023-02-28", "airlineListed": true, "batch": null },
+    { "uid": "10018953", "brand": "인테코에이티", "models": ["21700-5000mAh", "21700"], "kc": ["YU10944-20002"], "date": "2023-02-28", "airlineListed": false, "batch": null }
+  ],
+  "products": [
+    { "name": "알로코리아 3007PD", "models": ["3007PD", "allo3007PD"], "mah": 30000, "wh": 111, "shopSays": "기내반입가능", "whSource": "https://search.danawa.com/?query=%EC%95%8C%EB%A1%9C%EC%BD%94%EB%A6%AC%EC%95%84+30000mAh", "ai": [["value", 3]] },
+    { "name": "엑티몬 65W PD 30000mAh", "models": [], "mah": 30000, "ai": [["value", 1]] },
+    { "name": "앤커 프라임 26250mAh 300W", "models": ["A110A"], "mah": 26250, "wh": 99.75, "whSource": "https://www.anker.com/products/a110a-anker-prime-26k-300w-power-bank", "ai": [["best", 4]] },
+    { "name": "앤커 프라임 737 27650mAh", "models": [], "mah": 27650, "ai": [["best", 1]] },
+    { "name": "INIU 25600mAh", "models": [], "mah": 25600, "ai": [["value", 1]] },
+    { "name": "앤커 랩탑 파워뱅크 25000mAh", "models": ["A1695"], "mah": 25000, "ai": [["best", 7]] },
+    { "name": "유그린 PB722", "models": ["PB722"], "mah": 24324, "ai": [["best", 1]] },
+    { "name": "삼성 20000mAh 45W", "models": ["EB-P4520"], "mah": 20000, "ai": [["best", 7], ["value", 7]] },
+    { "name": "샤오미 33W 20000mAh 일체형", "models": ["PB2030MI"], "mah": 20000, "ai": [["value", 1]] },
+    { "name": "보바 20000mAh", "models": ["VA-121"], "mah": 20000, "ai": [["best", 1], ["value", 3]] },
+    { "name": "보바 그립 20000mAh", "models": ["VA-123"], "mah": 20000, "ai": [["best", 1]] },
+    { "name": "앤커 파워뱅크 20000mAh 87W", "models": ["A1118"], "mah": 20000, "ai": [["best", 1]] },
+    { "name": "알로코리아 20000mAh", "models": ["1000iQCPD"], "mah": 20000, "ai": [["best", 1]] },
+    { "name": "아트뮤 Qi2 25W 10000mAh", "models": ["QB610"], "mah": 10000, "ai": [["best", 3], ["magnetic", 5]] },
+    { "name": "앤커 맥고 10000mAh 30W", "models": ["A1664"], "mah": 10000, "ai": [["best", 2], ["value", 1], ["magnetic", 5]] },
+    { "name": "벨킨 Qi2 15W 10000mAh", "models": ["BPD008bt"], "mah": 10000, "ai": [["magnetic", 6]] },
+    { "name": "앤커 나노 10000mAh 30W", "models": ["A1259"], "mah": 10000, "ai": [["value", 1]] },
+    { "name": "샤오미 10000mAh 22.5W", "models": ["P15ZM"], "mah": 10000, "ai": [["value", 2]] },
+    { "name": "티앤알 10000mAh", "models": ["P-10000A"], "mah": 10000, "ai": [["value", 2]] },
+    { "name": "유그린 맥플로웨어 10000mAh", "models": ["PB570"], "mah": 10000, "ai": [["magnetic", 1]] },
+    { "name": "앤커 맥고 나노 5000mAh", "models": ["A1665"], "mah": 5000, "ai": [["best", 1]] },
+    { "name": "벨킨 Qi2 15W 5000mAh", "models": ["BPD006bt"], "mah": 5000, "ai": [["magnetic", 1]] }
+  ]
+}
