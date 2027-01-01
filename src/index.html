@@ -135,7 +135,7 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 8px 0 2px;
   font-size: 14px;
   font-weight: 700;
@@ -143,7 +143,7 @@ main {
 }
 
 .asof {
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--ink-sub);
   white-space: nowrap;
@@ -174,7 +174,7 @@ main {
 }
 
 .condlabel {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--ink-sub);
   margin-right: 2px;
@@ -187,7 +187,7 @@ main {
   border-radius: 6px;
   background: var(--surface);
   border: 1px solid var(--line-strong);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -202,7 +202,7 @@ main {
   border: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--primary);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -224,7 +224,7 @@ main {
 }
 
 .mode-tabs button {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 6px;
   border-radius: 8px;
   font-size: 13px;
@@ -252,7 +252,7 @@ main {
   border-radius: 9999px;
   background: var(--primary);
   color: var(--surface);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -295,12 +295,12 @@ main {
 .searchbox input::placeholder { color: var(--ink-sub); font-weight: 400; }
 
 .iconbtn {
-  width: 30px;
-  height: 30px;
+  width: 44px;
+  height: 44px;
   border-radius: 9999px;
   display: grid;
   place-items: center;
-  background: var(--surface-hover);
+  background: transparent;
   color: var(--ink-sub);
   font-size: 13px;
   flex: none;
@@ -318,8 +318,8 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 32px;
-  font-size: 12.5px;
+  min-height: 44px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--primary);
 }
@@ -346,7 +346,7 @@ main {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 4px 10px;
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--ink-sub);
 }
 .fact-box details {
@@ -355,8 +355,8 @@ main {
   border-bottom: 0;
 }
 .fact-box summary {
-  min-height: 36px;
-  font-size: 12px;
+  min-height: 44px;
+  font-size: 13px;
   color: var(--primary);
 }
 
@@ -367,11 +367,11 @@ main {
   margin-top: 12px;
 }
 .qchip {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 12px;
   border-radius: 9999px;
   background: var(--surface-soft);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--ink);
 }
@@ -389,7 +389,7 @@ main {
 }
 .capgrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin-top: 8px;
 }
@@ -414,7 +414,7 @@ main {
   font-weight: 700;
 }
 .field input::placeholder { color: var(--ink-sub); font-weight: 400; }
-.field span { font-size: 12px; font-weight: 700; color: var(--ink-sub); }
+.field span { font-size: 13px; font-weight: 700; color: var(--ink-sub); }
 .field.full { margin-top: 8px; }
 
 /* Section header */
@@ -426,7 +426,7 @@ main {
   margin: 18px 0 8px;
 }
 .sechead h2 { font-size: 15px; font-weight: 700; }
-.sechead small { font-size: 12px; color: var(--ink-sub); }
+.sechead small { font-size: 13px; color: var(--ink-sub); }
 
 /* Live instant search verdict */
 .instant-box {
@@ -456,7 +456,7 @@ main {
   align-items: center;
   padding: 3px 8px;
   border-radius: 6px;
-  font-size: 11.5px;
+  font-size: 13px;
   line-height: 15px;
   font-weight: 700;
   white-space: nowrap;
@@ -497,8 +497,8 @@ main {
   gap: 10px;
 }
 .pcard-name { display: block; font-size: 14.5px; line-height: 20px; font-weight: 700; }
-.pcard-sub { display: block; margin-top: 2px; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--ink-sub); }
-.pcard-reason { font-size: 12.5px; line-height: 18px; color: var(--ink-sub); font-weight: 400; }
+.pcard-sub { display: block; margin-top: 2px; font-size: 13px; line-height: 16px; font-weight: 400; color: var(--ink-sub); }
+.pcard-reason { font-size: 13px; line-height: 18px; color: var(--ink-sub); font-weight: 400; }
 
 .pcard-foot {
   display: flex;
@@ -510,7 +510,7 @@ main {
   border-top: 1px solid var(--line-soft);
 }
 .mention-pill {
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--ink-sub);
 }
@@ -525,12 +525,12 @@ main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 32px;
+  min-height: 44px;
   padding: 0 10px;
   border-radius: 8px;
   border: 1px solid var(--line-strong);
   background: var(--surface);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--ink);
   white-space: nowrap;
@@ -554,7 +554,7 @@ main {
   background: var(--tint);
 }
 .verdict-prod { font-size: 14px; font-weight: 700; }
-.verdict-meta { margin-top: 2px; font-size: 12px; color: var(--ink-sub); }
+.verdict-meta { margin-top: 2px; font-size: 13px; color: var(--ink-sub); }
 .verdict-title {
   margin: 10px 0 6px;
   font-size: 32px;
@@ -574,7 +574,7 @@ main {
 }
 .box.white { background: var(--surface); }
 .box h2 { font-size: 15px; line-height: 21px; font-weight: 700; }
-.box p { margin-top: 4px; font-size: 12.5px; line-height: 18px; color: var(--ink-sub); }
+.box p { margin-top: 4px; font-size: 13px; line-height: 18px; color: var(--ink-sub); }
 
 /* Gauge */
 .gauge-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
@@ -592,7 +592,7 @@ main {
   border-radius: 2px;
   background: var(--ink);
 }
-.scale { display: flex; justify-content: space-between; position: relative; font-size: 11px; color: var(--ink-sub); }
+.scale { display: flex; justify-content: space-between; position: relative; font-size: 13px; color: var(--ink-sub); }
 .scale b { position: absolute; left: 66.66%; transform: translateX(-50%); color: var(--ink); }
 
 /* Segmented controls */
@@ -605,12 +605,12 @@ main {
   background: var(--surface);
   border: 1px solid var(--line);
 }
-.seg button { flex: 1; min-height: 36px; border-radius: 8px; font-size: 12.5px; color: var(--ink-sub); }
+.seg button { flex: 1; min-height: 44px; border-radius: 8px; font-size: 13px; color: var(--ink-sub); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); font-weight: 700; }
 
 /* Checklist */
 .cl-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.cl-count { font-size: 12px; font-weight: 700; color: var(--primary); }
+.cl-count { font-size: 13px; font-weight: 700; color: var(--primary); }
 .cl-bar { height: 5px; border-radius: 9999px; background: var(--line); margin: 10px 0; overflow: hidden; }
 .cl-bar i { display: block; height: 100%; background: var(--pass); border-radius: 9999px; transition: width 180ms var(--ease); }
 .cl-list { display: flex; flex-direction: column; gap: 6px; }
@@ -650,18 +650,18 @@ main {
 }
 .btn.light { background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink); font-size: 14px; }
 @media (hover: hover) and (pointer: fine) { .btn.light:hover:not(:disabled) { background: var(--surface-hover); } }
-.btn.sm { min-height: 40px; font-size: 13px; border-radius: 12px; }
+.btn.sm { min-height: 44px; font-size: 13px; border-radius: 12px; }
 .btn:disabled { background: var(--line-strong); color: var(--ink-sub); cursor: default; }
 
-.sub { font-size: 12.5px; line-height: 18px; color: var(--ink-sub); }
-.error { margin-top: 6px; font-size: 12.5px; font-weight: 600; color: var(--danger); }
+.sub { font-size: 13px; line-height: 18px; color: var(--ink-sub); }
+.error { margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--danger); }
 .notice {
   margin-top: 10px;
   padding: 11px 12px;
   border-radius: 12px;
   border: 1px solid var(--primary-weak2);
   background: var(--primary-weak);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 17px;
   color: var(--ink);
 }
@@ -688,7 +688,7 @@ summary::after {
   transition: transform 160ms var(--ease);
 }
 details[open] > summary::after { transform: rotate(180deg); }
-details .links { padding-bottom: 12px; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; }
+details .links { padding-bottom: 12px; display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
 
 /* Snackbar toast */
 .toast {
@@ -711,11 +711,12 @@ details .links { padding-bottom: 12px; display: flex; flex-direction: column; ga
 }
 .toast-act {
   flex: none;
-  padding: 5px 10px;
+  min-height: 44px;
+  padding: 0 12px;
   border-radius: 8px;
   background: var(--primary);
   color: var(--surface);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -733,12 +734,12 @@ details .links { padding-bottom: 12px; display: flex; flex-direction: column; ga
 .bag-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .bag-actions { display: flex; gap: 6px; justify-content: flex-end; }
 .bag-mini {
-  min-height: 30px;
+  min-height: 44px;
   padding: 0 10px;
   border-radius: 8px;
   border: 1px solid var(--line);
   background: var(--surface-soft);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--ink);
   white-space: nowrap;
@@ -773,8 +774,8 @@ dialog .dhead {
 }
 dialog .dhead h2 { font-size: 16.5px; font-weight: 700; }
 .dclose {
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--surface-soft);
@@ -808,9 +809,9 @@ select {
 .ccc-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 8px; margin: 8px 0 12px; }
 .ccc-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px 6px; text-align: center; background: var(--surface-soft); }
 .ccc-card.ok { border-color: var(--primary); background: var(--primary-weak); }
-.ccc-card b { display: block; margin-top: 6px; font-size: 12px; }
+.ccc-card b { display: block; margin-top: 6px; font-size: 13px; }
 .ccc-card.ok b { color: var(--primary); }
-.ccc-card small { display: block; font-size: 11px; color: var(--ink-sub); }
+.ccc-card small { display: block; font-size: 13px; color: var(--ink-sub); }
 
 .empty {
   padding: 18px 14px;
@@ -827,7 +828,7 @@ select {
   padding: 14px 16px;
   border-radius: 12px;
   background: var(--surface-soft);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 18px;
   color: var(--ink-sub);
 }
@@ -866,8 +867,8 @@ select {
   .wrap { padding: 12px 12px 96px; }
   .brandrow { padding: 0 12px; }
   .condbar { padding: 8px 12px; }
-  .mode-tabs button { font-size: 11.5px; }
-  .capgrid { grid-template-columns: 1fr; }
+  .mode-tabs button { font-size: 12px; }
+  .capgrid { grid-template-columns: minmax(0, 1fr); }
   .pcard { padding: 13px; }
 }
 </style>

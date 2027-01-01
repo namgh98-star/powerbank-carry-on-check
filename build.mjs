@@ -2,7 +2,7 @@
 // 실행: node build.mjs
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { data, judge, measured } from './judge.mjs';
-import { SITE_URL, YN, page, slugOf } from './src/view.mjs';
+import { SITE_URL, VERDICT_LABEL, page, slugOf } from './src/view.mjs';
 
 const at = (p) => new URL(p, import.meta.url);
 const read = (p) => readFileSync(at(p), 'utf8');
@@ -54,8 +54,8 @@ for (const p of data.products) {
   const r = judge({ model: modelKey, ...defaultTrip });
   const label = p.models[0] && !p.name.includes(p.models[0]) ? `${p.name} (${p.models[0]})` : p.name;
   const canonical = `${SITE_URL}m/${slug}/`;
-  const title = `${label} 기내 반입 확인 - ${YN[r.verdict]}`;
-  const desc = `${label}(${p.mah.toLocaleString('ko-KR')}mAh${p.wh ? `, ${p.wh}Wh` : ''}) 2027년 1월 1일 기준 기내 반입 판정: ${YN[r.verdict]}. ${r.reasons.map((x) => x[1]).join(', ')}.`;
+  const title = `${label} 기내 반입 확인 - ${VERDICT_LABEL[r.verdict]}`;
+  const desc = `${label}(${p.mah.toLocaleString('ko-KR')}mAh${p.wh ? `, ${p.wh}Wh` : ''}) 2027년 1월 1일 기준 기내 반입 판정: ${VERDICT_LABEL[r.verdict]}. ${r.reasons.map((x) => x[1]).join(', ')}.`;
 
   mkdirSync(at(`dist/m/${slug}`), { recursive: true });
   writeFileSync(at(`dist/m/${slug}/index.html`), renderHtml({

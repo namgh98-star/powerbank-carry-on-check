@@ -12,7 +12,6 @@ export const slugOf = (p) => (
   p.models?.[0] ? p.models[0].replace(/[^A-Za-z0-9_-]/g, '-') : (NAMED_SLUGS[p.name] ?? norm(p.name))
 );
 
-export const YN = { pass: '예', no: '아니오', check: '확인 필요' };
 export const VERDICT_LABEL = { pass: '반입 가능', no: '반입 불가', check: '확인 필요' };
 export const ROUTE_LABEL = {
   general: '일반 노선',
@@ -142,7 +141,7 @@ export function buildShareUrl({ product = null, trip = {}, inBatch, kc = '', mod
   return u.toString();
 }
 
-export function getChecklist(r, trip) {
+export function getChecklist(r, trip, inBatch = '') {
   const route = trip.route || (trip.chinaDomestic ? 'chinaDomestic' : 'general');
   const items = [];
   if (r.verdict === 'pass') {
@@ -155,7 +154,11 @@ export function getChecklist(r, trip) {
     items.push(['nocheck', '위탁 수하물(캐리어) 절대 불가']);
     if ((trip.count ?? 1) > data.rule.maxCount) items.push(['count', '1인당 2개 이하로 수량 조정']);
     if (route === 'chinaDomestic') items.push(['cccfix', 'CCC 선명한 제품 준비 또는 현지 공유 보조배터리 고려']);
-    if (r.recalls?.some((x) => x.batch)) items.push(['batch', '배터리 뒷면이나 바닥면 S/N으로 제조분 리콜 조회']);
+    if (r.recalls?.some((x) => x.batch)) {
+      items.push(inBatch === 'no'
+        ? ['ask', '항공사 고객센터에 모델명을 알리고 반입 가능 여부 문의']
+        : ['batch', '배터리 뒷면이나 바닥면 S/N으로 제조분 리콜 조회']);
+    }
     if (r.reasons?.some(([v, m]) => v === 'no' && m.includes('100Wh'))) items.push(['swap', '100Wh 이하 제품으로 교체 준비']);
     items.push(['airline', '탑승 항공사 공식 공지 최종 확인']);
   }
@@ -228,7 +231,7 @@ export function renderSurveyBox() {
     + `<p class="fact-lead">AI 답변 <b>${fmt(s.answers)}</b>개 중 <b>${fmt(over)}</b>개가 100Wh 초과 추정 제품 언급, 그중 <b class="danger">${fmt(s.withoutWarning)}</b>개는 비행기 주의 없음</p>`
     + `<div class="fact-meta">`
     + `<span>${esc(pb.period.credit)} (${esc(s.from)} ~ ${esc(s.through)})</span>`
-    + `<button type="button" class="textlink" style="min-height:auto;font-size:11.5px" data-act="setTab" data-val="ai">AI 답변에 나온 제품 보기 →</button>`
+    + `<button type="button" class="textlink" data-act="setTab" data-val="ai">AI 답변에 나온 제품 보기 →</button>`
     + `</div>`
     + `<details><summary>집계 기준과 질문별 출처</summary><div class="links">`
     + `<span class="sub">지난해 10~12월 답변을 올해 기준으로 다시 확인. 30,000mAh 이상 언급을 100Wh 초과로 추정한 수작업 집계</span>`
@@ -258,7 +261,7 @@ export function renderSearchResults({ q = '', trip, searchLimit = 12, bagCountOf
     const rec = res.reasons[0];
     const cap = res.reasons[1];
     if (numMatch && cap?.[0] === 'pass' && rec?.[0] === 'check') {
-      instantSummary = `용량 기준(${cap[1]}) 통과, 모델명 없음으로 리콜 여부 별도 확인 필요`;
+      instantSummary = `용량은 통과(${cap[1]}), 리콜은 모델명으로 확인`;
     } else {
       instantSummary = (res.reasons.find(([v]) => v === res.verdict) || res.reasons[0] || ['', ''])[1];
     }
@@ -328,7 +331,7 @@ export function renderAiTab({ trip, bagCountOf = () => 0, basePath = '' }) {
     + (trip.route === 'chinaDomestic'
       ? `<div class="notice">중국 국내선은 실물 CCC 각인 확인 전까지 구매 후보 모두 확인 필요로 표시</div>`
       : '')
-    + `<div class="sechead"><h2>목록 ${cards.length}개</h2><button type="button" class="textlink" style="min-height:auto;font-size:12px" data-act="openSources">질문별 원문 ↗</button></div>`
+    + `<div class="sechead"><h2>목록 ${cards.length}개</h2><button type="button" class="textlink" data-act="openSources">질문별 원문 ↗</button></div>`
     + `<div class="plist">${cards.map((c) => renderCard(c, { bagCount: bagCountOf(c.lookupModel ?? c.id), showMentions: true, basePath })).join('')}</div>`;
 }
 
@@ -368,7 +371,7 @@ export function renderBagTab({ bag = [], trip }) {
       ? `<ul class="verdict-reasons">${br.reasons.map(([, msg]) => `<li>${esc(msg)}</li>`).join('')}</ul>`
       : `<p class="verdict-lead">${leadTxt}</p>`)
     + `</div>`
-    + `<div class="sechead"><h2>담긴 배터리 ${br.count}개</h2><button class="textlink" style="min-height:auto" data-act="clearBag">전체 비우기</button></div>`
+    + `<div class="sechead"><h2>담긴 배터리 ${br.count}개</h2><button class="textlink" data-act="clearBag">전체 비우기</button></div>`
     + `<div class="plist">`
     + bag.map((u, idx) => {
       const ur = br.results[idx];
@@ -388,7 +391,7 @@ export function renderBagTab({ bag = [], trip }) {
             + `</div>`
           : '')
         + (hit?.batch
-          ? `<div style="margin-top:2px"><p class="sub" style="font-size:11.5px">리콜 제조분: ${esc(hit.batch)}${hit.checkUrl ? ` ${link(hit.checkUrl, '조회 ↗')}` : ''}</p>`
+          ? `<div style="margin-top:2px"><p class="sub">리콜 제조분: ${esc(hit.batch)}${hit.checkUrl ? ` ${link(hit.checkUrl, '조회 ↗')}` : ''}</p>`
             + `<div class="seg" style="margin-top:6px;background:var(--surface-soft)">`
             + [['', '제조분 모름'], ['yes', '해당됨'], ['no', '해당 없음']]
               .map(([v, lbl]) => `<button data-act="bagBatch" data-idx="${idx}" data-val="${v}" aria-pressed="${(u.inBatch || '') === v}">${lbl}</button>`).join('')
@@ -446,7 +449,7 @@ export function resultScene(r, { trip = { airline: data.airlines[0], count: 1, r
   const showAlts = r.verdict === 'no' || (r.verdict === 'check' && recall && unit.inBatch !== 'no');
   const alts = showAlts && prodId ? pb.alternatives(prodId, normTrip) : [];
 
-  const clItems = getChecklist(r, normTrip);
+  const clItems = getChecklist(r, normTrip, unit.inBatch);
   const clPrefix = `${prodId || unit.model || 'cap'}|${r.verdict}|${route}|`;
   const doneN = clItems.filter(([k]) => checked[clPrefix + k]).length;
   const pct = Math.round((doneN / clItems.length) * 100);
@@ -513,7 +516,7 @@ export function resultScene(r, { trip = { airline: data.airlines[0], count: 1, r
     + (card?.stats
       ? `<div class="box white"><h2>AI 답변 언급 기록</h2>`
         + `<p>${esc(mentionText(card))} (${esc(pb.period.credit)}, ${esc(pb.period.weeks[0])} ~ ${esc(pb.period.weeks.at(-1))})</p>`
-        + `<div class="links" style="margin-top:8px;display:flex;flex-direction:column;gap:5px;font-size:12.5px">`
+        + `<div class="links" style="margin-top:8px;display:flex;flex-direction:column;gap:5px;font-size:13px">`
         + pb.period.questions.map((q) => {
           const cnt = card.stats.byQuestion?.[q.id] || 0;
           return `<div>${link(q.url, `${Q_LABEL[q.id] || q.id} 질문 ↗`)} (${cnt}건)</div>`;

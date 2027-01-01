@@ -134,7 +134,7 @@ function judgeRecall(hits, inBatch, identified, kc, knownProduct, capStatus, sim
     return ['check', kc ? '모델명은 같지만 인증번호가 리콜 제품과 다름, 항공사 확인 필요' : '같은 모델명의 리콜 제품이 여럿, 인증번호 확인 필요', 'recall'];
   const [r] = hits;
   const proof = r.proof || 'recall';
-  if (r.batch && inBatch === false) return ['check', '리콜 제조분 해당 없음, 같은 모델의 운송 조건은 항공사 확인 필요', proof];
+  if (r.batch && inBatch === false) return ['check', '리콜 제조분 아님, 이 모델을 들고 타도 되는지 항공사에 문의', proof];
   if (r.batch && inBatch !== true) return ['check', '일부 제조분 리콜, 제조번호 확인 필요', proof];
   const uncertain = r.scopeUnknown || !(r.airlineListed || r.scopeConfirmed || inBatch === true && r.batch);
   if (uncertain && !chinaDomestic)

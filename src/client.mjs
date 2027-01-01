@@ -57,26 +57,64 @@ function flagToStr(v) {
   return '';
 }
 
+const bagToShare = (trip = tripArg()) => pb.serializeShare({
+  trip,
+  unit: null,
+  bag: state.bag.map((u) => ({
+    model: u.model,
+    mah: u.mah,
+    wh: u.wh,
+    kc: u.kc,
+    ccc: u.ccc === '' ? undefined : u.ccc === 'yes',
+    inBatch: u.inBatch === '' ? undefined : u.inBatch === 'yes',
+  })),
+});
+
+const bagFromShare = (bag) => bag.map((u) => {
+  const card = u.model ? pb.getProduct(u.model, tripArg()) : null;
+  const mah = card?.mah || Number(String(u.mah || '').replaceAll(',', ''));
+  const wh = card?.wh || Number(u.wh || 0);
+  return {
+    id: card?.id || '',
+    label: card?.name || u.model || '용량 직접 입력',
+    spec: [mah ? `${fmt(mah)}mAh` : '', wh ? `${wh}Wh` : ''].filter(Boolean).join(' / '),
+    model: u.model,
+    mah: u.mah,
+    wh: u.wh,
+    kc: u.kc,
+    ccc: flagToStr(u.ccc),
+    inBatch: flagToStr(u.inBatch),
+  };
+});
+
+// 남이 보낸 가방 링크를 열었을 때 내가 저장한 가방을 덮어쓰지 않는다.
+const isSharedBag = new URLSearchParams(location.search).has('pb2');
+const BAG_KEY = 'powerbank-bag';
+
+// 저장이 막힌 브라우저에서는 저장 없이 그대로 동작한다.
+function saveBag() {
+  if (isSharedBag) return;
+  try {
+    if (state.bag.length) localStorage.setItem(BAG_KEY, bagToShare({ airline: data.airlines[0], count: 1, route: 'general' })); // shortcut: 공유 형식의 최대 12개까지만 저장, 더 필요하면 별도 형식
+    else localStorage.removeItem(BAG_KEY);
+  } catch {}
+}
+
+function loadBag() {
+  if (isSharedBag) return;
+  try {
+    const saved = localStorage.getItem(BAG_KEY);
+    if (saved) state.bag = bagFromShare(pb.restoreShare(saved).bag);
+  } catch {}
+}
+
 function hydrateFromUrl() {
   const qs = location.search;
   if (qs && new URLSearchParams(qs).has('pb2')) {
     try {
       const restored = pb.restoreShare(qs);
       state.trip = { ...restored.trip };
-      state.bag = restored.bag.map((u) => {
-        const card = u.model ? pb.getProduct(u.model, tripArg()) : null;
-        return {
-          id: card?.id || '',
-          label: card?.name || u.model || '용량 직접 입력',
-          spec: [card?.mah ? `${fmt(card.mah)}mAh` : '', card?.wh ? `${card.wh}Wh` : ''].filter(Boolean).join(' / '),
-          model: u.model,
-          mah: u.mah,
-          wh: u.wh,
-          kc: u.kc,
-          ccc: flagToStr(u.ccc),
-          inBatch: flagToStr(u.inBatch),
-        };
-      });
+      state.bag = bagFromShare(restored.bag);
       if (restored.unit) {
         const card = restored.unit.model ? pb.getProduct(restored.unit.model, tripArg()) : null;
         state.unit = {
@@ -222,6 +260,7 @@ function renderDetailView() {
 
 function render() {
   if (!app) return;
+  saveBag();
   const t = tripArg();
   const body = state.view === 'detail'
     ? renderDetailView()
@@ -545,19 +584,7 @@ document.addEventListener('click', (e) => {
   }
   if (act === 'shareBag') {
     try {
-      const q = pb.serializeShare({
-        trip: tripArg(),
-        unit: null,
-        bag: state.bag.map((u) => ({
-          model: u.model,
-          mah: u.mah,
-          wh: u.wh,
-          kc: u.kc,
-          ccc: u.ccc === '' ? undefined : u.ccc === 'yes',
-          inBatch: u.inBatch === '' ? undefined : u.inBatch === 'yes',
-        })),
-      });
-      const url = SITE_URL + q;
+      const url = SITE_URL + bagToShare();
       Promise.resolve()
         .then(() => navigator.clipboard.writeText(url))
         .then(() => showToast('가방 공유 링크 복사 완료'))
@@ -603,5 +630,6 @@ window.onpopstate = () => {
   if (state.view === 'detail') { state.view = 'home'; render(); }
 };
 
+loadBag();
 hydrateFromUrl();
 render();

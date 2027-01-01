@@ -135,7 +135,7 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 8px 0 2px;
   font-size: 14px;
   font-weight: 700;
@@ -143,7 +143,7 @@ main {
 }
 
 .asof {
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--ink-sub);
   white-space: nowrap;
@@ -174,7 +174,7 @@ main {
 }
 
 .condlabel {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--ink-sub);
   margin-right: 2px;
@@ -187,7 +187,7 @@ main {
   border-radius: 6px;
   background: var(--surface);
   border: 1px solid var(--line-strong);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -202,7 +202,7 @@ main {
   border: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--primary);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -224,7 +224,7 @@ main {
 }
 
 .mode-tabs button {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 6px;
   border-radius: 8px;
   font-size: 13px;
@@ -252,7 +252,7 @@ main {
   border-radius: 9999px;
   background: var(--primary);
   color: var(--surface);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -295,12 +295,12 @@ main {
 .searchbox input::placeholder { color: var(--ink-sub); font-weight: 400; }
 
 .iconbtn {
-  width: 30px;
-  height: 30px;
+  width: 44px;
+  height: 44px;
   border-radius: 9999px;
   display: grid;
   place-items: center;
-  background: var(--surface-hover);
+  background: transparent;
   color: var(--ink-sub);
   font-size: 13px;
   flex: none;
@@ -318,8 +318,8 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 32px;
-  font-size: 12.5px;
+  min-height: 44px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--primary);
 }
@@ -346,7 +346,7 @@ main {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 4px 10px;
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--ink-sub);
 }
 .fact-box details {
@@ -355,8 +355,8 @@ main {
   border-bottom: 0;
 }
 .fact-box summary {
-  min-height: 36px;
-  font-size: 12px;
+  min-height: 44px;
+  font-size: 13px;
   color: var(--primary);
 }
 
@@ -367,11 +367,11 @@ main {
   margin-top: 12px;
 }
 .qchip {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 12px;
   border-radius: 9999px;
   background: var(--surface-soft);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--ink);
 }
@@ -389,7 +389,7 @@ main {
 }
 .capgrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin-top: 8px;
 }
@@ -414,7 +414,7 @@ main {
   font-weight: 700;
 }
 .field input::placeholder { color: var(--ink-sub); font-weight: 400; }
-.field span { font-size: 12px; font-weight: 700; color: var(--ink-sub); }
+.field span { font-size: 13px; font-weight: 700; color: var(--ink-sub); }
 .field.full { margin-top: 8px; }
 
 /* Section header */
@@ -426,7 +426,7 @@ main {
   margin: 18px 0 8px;
 }
 .sechead h2 { font-size: 15px; font-weight: 700; }
-.sechead small { font-size: 12px; color: var(--ink-sub); }
+.sechead small { font-size: 13px; color: var(--ink-sub); }
 
 /* Live instant search verdict */
 .instant-box {
@@ -456,7 +456,7 @@ main {
   align-items: center;
   padding: 3px 8px;
   border-radius: 6px;
-  font-size: 11.5px;
+  font-size: 13px;
   line-height: 15px;
   font-weight: 700;
   white-space: nowrap;
@@ -497,8 +497,8 @@ main {
   gap: 10px;
 }
 .pcard-name { display: block; font-size: 14.5px; line-height: 20px; font-weight: 700; }
-.pcard-sub { display: block; margin-top: 2px; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--ink-sub); }
-.pcard-reason { font-size: 12.5px; line-height: 18px; color: var(--ink-sub); font-weight: 400; }
+.pcard-sub { display: block; margin-top: 2px; font-size: 13px; line-height: 16px; font-weight: 400; color: var(--ink-sub); }
+.pcard-reason { font-size: 13px; line-height: 18px; color: var(--ink-sub); font-weight: 400; }
 
 .pcard-foot {
   display: flex;
@@ -510,7 +510,7 @@ main {
   border-top: 1px solid var(--line-soft);
 }
 .mention-pill {
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--ink-sub);
 }
@@ -525,12 +525,12 @@ main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 32px;
+  min-height: 44px;
   padding: 0 10px;
   border-radius: 8px;
   border: 1px solid var(--line-strong);
   background: var(--surface);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--ink);
   white-space: nowrap;
@@ -554,7 +554,7 @@ main {
   background: var(--tint);
 }
 .verdict-prod { font-size: 14px; font-weight: 700; }
-.verdict-meta { margin-top: 2px; font-size: 12px; color: var(--ink-sub); }
+.verdict-meta { margin-top: 2px; font-size: 13px; color: var(--ink-sub); }
 .verdict-title {
   margin: 10px 0 6px;
   font-size: 32px;
@@ -574,7 +574,7 @@ main {
 }
 .box.white { background: var(--surface); }
 .box h2 { font-size: 15px; line-height: 21px; font-weight: 700; }
-.box p { margin-top: 4px; font-size: 12.5px; line-height: 18px; color: var(--ink-sub); }
+.box p { margin-top: 4px; font-size: 13px; line-height: 18px; color: var(--ink-sub); }
 
 /* Gauge */
 .gauge-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
@@ -592,7 +592,7 @@ main {
   border-radius: 2px;
   background: var(--ink);
 }
-.scale { display: flex; justify-content: space-between; position: relative; font-size: 11px; color: var(--ink-sub); }
+.scale { display: flex; justify-content: space-between; position: relative; font-size: 13px; color: var(--ink-sub); }
 .scale b { position: absolute; left: 66.66%; transform: translateX(-50%); color: var(--ink); }
 
 /* Segmented controls */
@@ -605,12 +605,12 @@ main {
   background: var(--surface);
   border: 1px solid var(--line);
 }
-.seg button { flex: 1; min-height: 36px; border-radius: 8px; font-size: 12.5px; color: var(--ink-sub); }
+.seg button { flex: 1; min-height: 44px; border-radius: 8px; font-size: 13px; color: var(--ink-sub); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); font-weight: 700; }
 
 /* Checklist */
 .cl-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.cl-count { font-size: 12px; font-weight: 700; color: var(--primary); }
+.cl-count { font-size: 13px; font-weight: 700; color: var(--primary); }
 .cl-bar { height: 5px; border-radius: 9999px; background: var(--line); margin: 10px 0; overflow: hidden; }
 .cl-bar i { display: block; height: 100%; background: var(--pass); border-radius: 9999px; transition: width 180ms var(--ease); }
 .cl-list { display: flex; flex-direction: column; gap: 6px; }
@@ -650,18 +650,18 @@ main {
 }
 .btn.light { background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink); font-size: 14px; }
 @media (hover: hover) and (pointer: fine) { .btn.light:hover:not(:disabled) { background: var(--surface-hover); } }
-.btn.sm { min-height: 40px; font-size: 13px; border-radius: 12px; }
+.btn.sm { min-height: 44px; font-size: 13px; border-radius: 12px; }
 .btn:disabled { background: var(--line-strong); color: var(--ink-sub); cursor: default; }
 
-.sub { font-size: 12.5px; line-height: 18px; color: var(--ink-sub); }
-.error { margin-top: 6px; font-size: 12.5px; font-weight: 600; color: var(--danger); }
+.sub { font-size: 13px; line-height: 18px; color: var(--ink-sub); }
+.error { margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--danger); }
 .notice {
   margin-top: 10px;
   padding: 11px 12px;
   border-radius: 12px;
   border: 1px solid var(--primary-weak2);
   background: var(--primary-weak);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 17px;
   color: var(--ink);
 }
@@ -688,7 +688,7 @@ summary::after {
   transition: transform 160ms var(--ease);
 }
 details[open] > summary::after { transform: rotate(180deg); }
-details .links { padding-bottom: 12px; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; }
+details .links { padding-bottom: 12px; display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
 
 /* Snackbar toast */
 .toast {
@@ -711,11 +711,12 @@ details .links { padding-bottom: 12px; display: flex; flex-direction: column; ga
 }
 .toast-act {
   flex: none;
-  padding: 5px 10px;
+  min-height: 44px;
+  padding: 0 12px;
   border-radius: 8px;
   background: var(--primary);
   color: var(--surface);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -733,12 +734,12 @@ details .links { padding-bottom: 12px; display: flex; flex-direction: column; ga
 .bag-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .bag-actions { display: flex; gap: 6px; justify-content: flex-end; }
 .bag-mini {
-  min-height: 30px;
+  min-height: 44px;
   padding: 0 10px;
   border-radius: 8px;
   border: 1px solid var(--line);
   background: var(--surface-soft);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--ink);
   white-space: nowrap;
@@ -773,8 +774,8 @@ dialog .dhead {
 }
 dialog .dhead h2 { font-size: 16.5px; font-weight: 700; }
 .dclose {
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--surface-soft);
@@ -808,9 +809,9 @@ select {
 .ccc-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 8px; margin: 8px 0 12px; }
 .ccc-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px 6px; text-align: center; background: var(--surface-soft); }
 .ccc-card.ok { border-color: var(--primary); background: var(--primary-weak); }
-.ccc-card b { display: block; margin-top: 6px; font-size: 12px; }
+.ccc-card b { display: block; margin-top: 6px; font-size: 13px; }
 .ccc-card.ok b { color: var(--primary); }
-.ccc-card small { display: block; font-size: 11px; color: var(--ink-sub); }
+.ccc-card small { display: block; font-size: 13px; color: var(--ink-sub); }
 
 .empty {
   padding: 18px 14px;
@@ -827,7 +828,7 @@ select {
   padding: 14px 16px;
   border-radius: 12px;
   background: var(--surface-soft);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 18px;
   color: var(--ink-sub);
 }
@@ -866,8 +867,8 @@ select {
   .wrap { padding: 12px 12px 96px; }
   .brandrow { padding: 0 12px; }
   .condbar { padding: 8px 12px; }
-  .mode-tabs button { font-size: 11.5px; }
-  .capgrid { grid-template-columns: 1fr; }
+  .mode-tabs button { font-size: 12px; }
+  .capgrid { grid-template-columns: minmax(0, 1fr); }
   .pcard { padding: 13px; }
 }
 </style>
@@ -1012,7 +1013,7 @@ function judgeRecall(hits, inBatch, identified, kc, knownProduct, capStatus, sim
     return ['check', kc ? '모델명은 같지만 인증번호가 리콜 제품과 다름, 항공사 확인 필요' : '같은 모델명의 리콜 제품이 여럿, 인증번호 확인 필요', 'recall'];
   const [r] = hits;
   const proof = r.proof || 'recall';
-  if (r.batch && inBatch === false) return ['check', '리콜 제조분 해당 없음, 같은 모델의 운송 조건은 항공사 확인 필요', proof];
+  if (r.batch && inBatch === false) return ['check', '리콜 제조분 아님, 이 모델을 들고 타도 되는지 항공사에 문의', proof];
   if (r.batch && inBatch !== true) return ['check', '일부 제조분 리콜, 제조번호 확인 필요', proof];
   const uncertain = r.scopeUnknown || !(r.airlineListed || r.scopeConfirmed || inBatch === true && r.batch);
   if (uncertain && !chinaDomestic)
@@ -1267,7 +1268,6 @@ const slugOf = (p) => (
   p.models?.[0] ? p.models[0].replace(/[^A-Za-z0-9_-]/g, '-') : (NAMED_SLUGS[p.name] ?? norm(p.name))
 );
 
-const YN = { pass: '예', no: '아니오', check: '확인 필요' };
 const VERDICT_LABEL = { pass: '반입 가능', no: '반입 불가', check: '확인 필요' };
 const ROUTE_LABEL = {
   general: '일반 노선',
@@ -1397,7 +1397,7 @@ function buildShareUrl({ product = null, trip = {}, inBatch, kc = '', modelLabel
   return u.toString();
 }
 
-function getChecklist(r, trip) {
+function getChecklist(r, trip, inBatch = '') {
   const route = trip.route || (trip.chinaDomestic ? 'chinaDomestic' : 'general');
   const items = [];
   if (r.verdict === 'pass') {
@@ -1410,7 +1410,11 @@ function getChecklist(r, trip) {
     items.push(['nocheck', '위탁 수하물(캐리어) 절대 불가']);
     if ((trip.count ?? 1) > data.rule.maxCount) items.push(['count', '1인당 2개 이하로 수량 조정']);
     if (route === 'chinaDomestic') items.push(['cccfix', 'CCC 선명한 제품 준비 또는 현지 공유 보조배터리 고려']);
-    if (r.recalls?.some((x) => x.batch)) items.push(['batch', '배터리 뒷면이나 바닥면 S/N으로 제조분 리콜 조회']);
+    if (r.recalls?.some((x) => x.batch)) {
+      items.push(inBatch === 'no'
+        ? ['ask', '항공사 고객센터에 모델명을 알리고 반입 가능 여부 문의']
+        : ['batch', '배터리 뒷면이나 바닥면 S/N으로 제조분 리콜 조회']);
+    }
     if (r.reasons?.some(([v, m]) => v === 'no' && m.includes('100Wh'))) items.push(['swap', '100Wh 이하 제품으로 교체 준비']);
     items.push(['airline', '탑승 항공사 공식 공지 최종 확인']);
   }
@@ -1483,7 +1487,7 @@ function renderSurveyBox() {
     + `<p class="fact-lead">AI 답변 <b>${fmt(s.answers)}</b>개 중 <b>${fmt(over)}</b>개가 100Wh 초과 추정 제품 언급, 그중 <b class="danger">${fmt(s.withoutWarning)}</b>개는 비행기 주의 없음</p>`
     + `<div class="fact-meta">`
     + `<span>${esc(pb.period.credit)} (${esc(s.from)} ~ ${esc(s.through)})</span>`
-    + `<button type="button" class="textlink" style="min-height:auto;font-size:11.5px" data-act="setTab" data-val="ai">AI 답변에 나온 제품 보기 →</button>`
+    + `<button type="button" class="textlink" data-act="setTab" data-val="ai">AI 답변에 나온 제품 보기 →</button>`
     + `</div>`
     + `<details><summary>집계 기준과 질문별 출처</summary><div class="links">`
     + `<span class="sub">지난해 10~12월 답변을 올해 기준으로 다시 확인. 30,000mAh 이상 언급을 100Wh 초과로 추정한 수작업 집계</span>`
@@ -1513,7 +1517,7 @@ function renderSearchResults({ q = '', trip, searchLimit = 12, bagCountOf = () =
     const rec = res.reasons[0];
     const cap = res.reasons[1];
     if (numMatch && cap?.[0] === 'pass' && rec?.[0] === 'check') {
-      instantSummary = `용량 기준(${cap[1]}) 통과, 모델명 없음으로 리콜 여부 별도 확인 필요`;
+      instantSummary = `용량은 통과(${cap[1]}), 리콜은 모델명으로 확인`;
     } else {
       instantSummary = (res.reasons.find(([v]) => v === res.verdict) || res.reasons[0] || ['', ''])[1];
     }
@@ -1583,7 +1587,7 @@ function renderAiTab({ trip, bagCountOf = () => 0, basePath = '' }) {
     + (trip.route === 'chinaDomestic'
       ? `<div class="notice">중국 국내선은 실물 CCC 각인 확인 전까지 구매 후보 모두 확인 필요로 표시</div>`
       : '')
-    + `<div class="sechead"><h2>목록 ${cards.length}개</h2><button type="button" class="textlink" style="min-height:auto;font-size:12px" data-act="openSources">질문별 원문 ↗</button></div>`
+    + `<div class="sechead"><h2>목록 ${cards.length}개</h2><button type="button" class="textlink" data-act="openSources">질문별 원문 ↗</button></div>`
     + `<div class="plist">${cards.map((c) => renderCard(c, { bagCount: bagCountOf(c.lookupModel ?? c.id), showMentions: true, basePath })).join('')}</div>`;
 }
 
@@ -1623,7 +1627,7 @@ function renderBagTab({ bag = [], trip }) {
       ? `<ul class="verdict-reasons">${br.reasons.map(([, msg]) => `<li>${esc(msg)}</li>`).join('')}</ul>`
       : `<p class="verdict-lead">${leadTxt}</p>`)
     + `</div>`
-    + `<div class="sechead"><h2>담긴 배터리 ${br.count}개</h2><button class="textlink" style="min-height:auto" data-act="clearBag">전체 비우기</button></div>`
+    + `<div class="sechead"><h2>담긴 배터리 ${br.count}개</h2><button class="textlink" data-act="clearBag">전체 비우기</button></div>`
     + `<div class="plist">`
     + bag.map((u, idx) => {
       const ur = br.results[idx];
@@ -1643,7 +1647,7 @@ function renderBagTab({ bag = [], trip }) {
             + `</div>`
           : '')
         + (hit?.batch
-          ? `<div style="margin-top:2px"><p class="sub" style="font-size:11.5px">리콜 제조분: ${esc(hit.batch)}${hit.checkUrl ? ` ${link(hit.checkUrl, '조회 ↗')}` : ''}</p>`
+          ? `<div style="margin-top:2px"><p class="sub">리콜 제조분: ${esc(hit.batch)}${hit.checkUrl ? ` ${link(hit.checkUrl, '조회 ↗')}` : ''}</p>`
             + `<div class="seg" style="margin-top:6px;background:var(--surface-soft)">`
             + [['', '제조분 모름'], ['yes', '해당됨'], ['no', '해당 없음']]
               .map(([v, lbl]) => `<button data-act="bagBatch" data-idx="${idx}" data-val="${v}" aria-pressed="${(u.inBatch || '') === v}">${lbl}</button>`).join('')
@@ -1701,7 +1705,7 @@ function resultScene(r, { trip = { airline: data.airlines[0], count: 1, route: '
   const showAlts = r.verdict === 'no' || (r.verdict === 'check' && recall && unit.inBatch !== 'no');
   const alts = showAlts && prodId ? pb.alternatives(prodId, normTrip) : [];
 
-  const clItems = getChecklist(r, normTrip);
+  const clItems = getChecklist(r, normTrip, unit.inBatch);
   const clPrefix = `${prodId || unit.model || 'cap'}|${r.verdict}|${route}|`;
   const doneN = clItems.filter(([k]) => checked[clPrefix + k]).length;
   const pct = Math.round((doneN / clItems.length) * 100);
@@ -1768,7 +1772,7 @@ function resultScene(r, { trip = { airline: data.airlines[0], count: 1, route: '
     + (card?.stats
       ? `<div class="box white"><h2>AI 답변 언급 기록</h2>`
         + `<p>${esc(mentionText(card))} (${esc(pb.period.credit)}, ${esc(pb.period.weeks[0])} ~ ${esc(pb.period.weeks.at(-1))})</p>`
-        + `<div class="links" style="margin-top:8px;display:flex;flex-direction:column;gap:5px;font-size:12.5px">`
+        + `<div class="links" style="margin-top:8px;display:flex;flex-direction:column;gap:5px;font-size:13px">`
         + pb.period.questions.map((q) => {
           const cnt = card.stats.byQuestion?.[q.id] || 0;
           return `<div>${link(q.url, `${Q_LABEL[q.id] || q.id} 질문 ↗`)} (${cnt}건)</div>`;
@@ -1851,26 +1855,64 @@ function flagToStr(v) {
   return '';
 }
 
+const bagToShare = (trip = tripArg()) => pb.serializeShare({
+  trip,
+  unit: null,
+  bag: state.bag.map((u) => ({
+    model: u.model,
+    mah: u.mah,
+    wh: u.wh,
+    kc: u.kc,
+    ccc: u.ccc === '' ? undefined : u.ccc === 'yes',
+    inBatch: u.inBatch === '' ? undefined : u.inBatch === 'yes',
+  })),
+});
+
+const bagFromShare = (bag) => bag.map((u) => {
+  const card = u.model ? pb.getProduct(u.model, tripArg()) : null;
+  const mah = card?.mah || Number(String(u.mah || '').replaceAll(',', ''));
+  const wh = card?.wh || Number(u.wh || 0);
+  return {
+    id: card?.id || '',
+    label: card?.name || u.model || '용량 직접 입력',
+    spec: [mah ? `${fmt(mah)}mAh` : '', wh ? `${wh}Wh` : ''].filter(Boolean).join(' / '),
+    model: u.model,
+    mah: u.mah,
+    wh: u.wh,
+    kc: u.kc,
+    ccc: flagToStr(u.ccc),
+    inBatch: flagToStr(u.inBatch),
+  };
+});
+
+// 남이 보낸 가방 링크를 열었을 때 내가 저장한 가방을 덮어쓰지 않는다.
+const isSharedBag = new URLSearchParams(location.search).has('pb2');
+const BAG_KEY = 'powerbank-bag';
+
+// 저장이 막힌 브라우저에서는 저장 없이 그대로 동작한다.
+function saveBag() {
+  if (isSharedBag) return;
+  try {
+    if (state.bag.length) localStorage.setItem(BAG_KEY, bagToShare({ airline: data.airlines[0], count: 1, route: 'general' })); // shortcut: 공유 형식의 최대 12개까지만 저장, 더 필요하면 별도 형식
+    else localStorage.removeItem(BAG_KEY);
+  } catch {}
+}
+
+function loadBag() {
+  if (isSharedBag) return;
+  try {
+    const saved = localStorage.getItem(BAG_KEY);
+    if (saved) state.bag = bagFromShare(pb.restoreShare(saved).bag);
+  } catch {}
+}
+
 function hydrateFromUrl() {
   const qs = location.search;
   if (qs && new URLSearchParams(qs).has('pb2')) {
     try {
       const restored = pb.restoreShare(qs);
       state.trip = { ...restored.trip };
-      state.bag = restored.bag.map((u) => {
-        const card = u.model ? pb.getProduct(u.model, tripArg()) : null;
-        return {
-          id: card?.id || '',
-          label: card?.name || u.model || '용량 직접 입력',
-          spec: [card?.mah ? `${fmt(card.mah)}mAh` : '', card?.wh ? `${card.wh}Wh` : ''].filter(Boolean).join(' / '),
-          model: u.model,
-          mah: u.mah,
-          wh: u.wh,
-          kc: u.kc,
-          ccc: flagToStr(u.ccc),
-          inBatch: flagToStr(u.inBatch),
-        };
-      });
+      state.bag = bagFromShare(restored.bag);
       if (restored.unit) {
         const card = restored.unit.model ? pb.getProduct(restored.unit.model, tripArg()) : null;
         state.unit = {
@@ -2016,6 +2058,7 @@ function renderDetailView() {
 
 function render() {
   if (!app) return;
+  saveBag();
   const t = tripArg();
   const body = state.view === 'detail'
     ? renderDetailView()
@@ -2339,19 +2382,7 @@ document.addEventListener('click', (e) => {
   }
   if (act === 'shareBag') {
     try {
-      const q = pb.serializeShare({
-        trip: tripArg(),
-        unit: null,
-        bag: state.bag.map((u) => ({
-          model: u.model,
-          mah: u.mah,
-          wh: u.wh,
-          kc: u.kc,
-          ccc: u.ccc === '' ? undefined : u.ccc === 'yes',
-          inBatch: u.inBatch === '' ? undefined : u.inBatch === 'yes',
-        })),
-      });
-      const url = SITE_URL + q;
+      const url = SITE_URL + bagToShare();
       Promise.resolve()
         .then(() => navigator.clipboard.writeText(url))
         .then(() => showToast('가방 공유 링크 복사 완료'))
@@ -2397,6 +2428,7 @@ window.onpopstate = () => {
   if (state.view === 'detail') { state.view = 'home'; render(); }
 };
 
+loadBag();
 hydrateFromUrl();
 render();
 

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { data, judge } from './judge.mjs';
 import pb from './backend.mjs';
-import { aiShown, batchForm, batchOf, buildShareUrl, mentionText, page, productNameMentioned, resultScene, slugOf } from './src/view.mjs';
+import { aiShown, batchForm, batchOf, buildShareUrl, getChecklist, mentionText, page, productNameMentioned, resultScene, slugOf } from './src/view.mjs';
 
 const html = page();
 
@@ -157,4 +157,12 @@ test('EB-U2500은 출처 페이지 정격 용량(4,855mAh)과 일반 표기 참�
   assert.equal(r.product.mah, 4855);
   assert.equal(r.verdict, 'pass');
   assert.match(r.product.note, /5,000mAh/);
+});
+
+test('제조분이 아니라고 확인하면 조회 대신 항공사 문의를 안내', () => {
+  const r = pb.check({ model: 'PB2030MI', inBatch: false }, { airline: '대한항공', count: 1, route: 'general' });
+  assert.equal(r.verdict, 'check');
+  const keys = (inBatch) => getChecklist(r, { route: 'general', count: 1 }, inBatch).map(([k]) => k);
+  assert.ok(keys('no').includes('ask') && !keys('no').includes('batch'));
+  assert.ok(keys('').includes('batch'));
 });

@@ -79,16 +79,28 @@ async function run() {
       const ov = await evalJs('document.documentElement.scrollWidth - document.documentElement.clientWidth');
       assert.ok(ov <= 1, `${label} overflow ${ov}`);
     };
+    // 누르는 자리 높이 44px. 글 속 링크와 체크박스는 제외
+    const small = async (label) => {
+      const list = await evalJs('[...document.querySelectorAll("button, summary")].filter((e) => e.getClientRects().length && e.getBoundingClientRect().height < 43.5).map((e) => e.textContent.trim() + " " + e.getBoundingClientRect().height)');
+      assert.deepEqual(list, [], `${label} 작은 버튼`);
+    };
     const ver = () => evalJs('document.querySelector(".verdict-title")?.textContent?.trim() || ""');
 
     await send('Page.enable');
     await send('Runtime.enable');
 
     // 1. 320px & 360px 레이아웃 + 검색 시 조사 상자 숨김 + /m/ 전체 페이지
-    for (const width of [320, 360]) {
+    for (const width of [320, 360, 390]) {
       await setVp(width);
       await go('');
       await wide(`home-${width}`);
+      await small(`home-${width}`);
+      await evalJs('document.querySelector("[data-act=toggleCap]").click()');
+      await sleep(100);
+      await wide(`cap-${width}`);
+      assert.ok(await evalJs('document.getElementById("capWh").parentElement.getBoundingClientRect().right <= document.querySelector(".cappanel").getBoundingClientRect().right'), `Wh 칸이 상자 안에 있음 ${width}`);
+      await evalJs('document.querySelector("[data-act=toggleCap]").click()');
+      await sleep(100);
       assert.equal(await evalJs('document.getElementById("surveyWrap")?.hidden'), false, '빈 검색 시 조사 상자 표시');
       await evalJs('(() => { const q = document.getElementById("q"); q.value = "EB-P3400"; q.dispatchEvent(new Event("input", { bubbles: true })); })()');
       await sleep(100);
@@ -145,6 +157,30 @@ async function run() {
     await go('?pb2=' + pb2Ke3);
     assert.equal(await ver(), '반입 불가');
     assert.equal(await evalJs('document.querySelector(".verdict-reasons")?.textContent?.includes("1인 2개 초과")'), true);
+
+    // 5. 가방은 새로고침 뒤에도 남고, 받은 공유 링크가 내 가방을 덮어쓰지 않음
+    const count = () => evalJs('document.querySelectorAll(".bag-item").length');
+    const openBag = async () => { await evalJs('document.querySelector("[data-act=setTab][data-val=bag]").click()'); await sleep(100); };
+    await go('');
+    await evalJs('["EB-P3400", "PB2030MI"].forEach((id) => document.querySelector(`[data-act=quickBag][data-id="${id}"]`).click())');
+    await go('?n=-1');
+    await openBag();
+    assert.equal(await count(), 2, '새로고침 뒤 가방 유지');
+    await wide('bag');
+    await small('bag');
+    await go('?pb2=' + pb2Ke3);
+    assert.equal(await count(), 3);
+    await go('');
+    await openBag();
+    assert.equal(await count(), 2, '공유 링크가 내 가방을 덮어쓰지 않음');
+    await evalJs('document.querySelector("[data-act=clearBag]").click()');
+    await go('');
+    await openBag();
+    assert.equal(await count(), 0, '비운 가방은 빈 채로 유지');
+    await evalJs('localStorage.setItem("powerbank-bag", "깨진 값")');
+    await go('');
+    await openBag();
+    assert.equal(await count(), 0, '깨진 저장값은 무시');
 
     assert.deepEqual(errors, []);
     console.log('browser passed');
