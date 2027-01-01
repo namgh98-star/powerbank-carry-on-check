@@ -1,0 +1,1713 @@
+{
+  "credit": "출처: GenRank.com",
+  "questions": [
+    {
+      "id": "best",
+      "url": "https://www.genrank.com/ko-kr/q/power-banks-ko",
+      "slug": "power-banks-ko"
+    },
+    {
+      "id": "value",
+      "url": "https://www.genrank.com/ko-kr/q/chargers-power-banks-offer-value-ko",
+      "slug": "chargers-power-banks-offer-value-ko"
+    },
+    {
+      "id": "magnetic",
+      "url": "https://www.genrank.com/ko-kr/q/electronics-power-best-general",
+      "slug": "electronics-power-best-general"
+    }
+  ],
+  "weeks": [
+    "2026-10-25",
+    "2026-11-01",
+    "2026-11-08",
+    "2026-11-15",
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20",
+    "2026-12-27"
+  ],
+  "answers": 216,
+  "services": [
+    "Bing Copilot",
+    "ChatGPT",
+    "Claude",
+    "Gemini",
+    "Google AI Mode",
+    "Google AI Overview",
+    "Naver AI Mode",
+    "Naver AI Overview"
+  ],
+  "products": {
+    "3007PD": {
+      "mentions": 4,
+      "weekCount": 4,
+      "dates": [
+        "2026-11-29",
+        "2026-12-06",
+        "2026-12-13",
+        "2026-12-20"
+      ],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "maxStreakWeeks": 4,
+      "serviceCount": 2,
+      "services": [
+        "Claude",
+        "Google AI Overview"
+      ],
+      "byQuestion": {
+        "value": 3,
+        "best": 1
+      }
+    },
+    "A110A": {
+      "mentions": 1,
+      "weekCount": 1,
+      "dates": [
+        "2026-12-20"
+      ],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "maxStreakWeeks": 1,
+      "serviceCount": 1,
+      "services": [
+        "Google AI Overview"
+      ],
+      "byQuestion": {
+        "best": 1
+      }
+    },
+    "A1340": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "A1695": {
+      "mentions": 15,
+      "weekCount": 9,
+      "dates": [
+        "2026-10-25",
+        "2026-11-01",
+        "2026-11-08",
+        "2026-11-15",
+        "2026-11-22",
+        "2026-12-06",
+        "2026-12-13",
+        "2026-12-20",
+        "2026-12-27"
+      ],
+      "weeklyCounts": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        0,
+        2,
+        2,
+        2,
+        3
+      ],
+      "maxStreakWeeks": 5,
+      "serviceCount": 4,
+      "services": [
+        "Claude",
+        "Gemini",
+        "Google AI Overview",
+        "Naver AI Mode"
+      ],
+      "byQuestion": {
+        "best": 15
+      }
+    },
+    "PB722": {
+      "mentions": 4,
+      "weekCount": 4,
+      "dates": [
+        "2026-11-01",
+        "2026-11-22",
+        "2026-11-29",
+        "2026-12-20"
+      ],
+      "weeklyCounts": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "maxStreakWeeks": 2,
+      "serviceCount": 3,
+      "services": [
+        "Claude",
+        "Gemini",
+        "Google AI Mode"
+      ],
+      "byQuestion": {
+        "best": 4
+      }
+    },
+    "EB-P4520": {
+      "mentions": 32,
+      "weekCount": 10,
+      "dates": [
+        "2026-10-25",
+        "2026-11-01",
+        "2026-11-08",
+        "2026-11-15",
+        "2026-11-22",
+        "2026-11-29",
+        "2026-12-06",
+        "2026-12-13",
+        "2026-12-20",
+        "2026-12-27"
+      ],
+      "weeklyCounts": [
+        1,
+        3,
+        2,
+        6,
+        1,
+        5,
+        5,
+        3,
+        2,
+        4
+      ],
+      "maxStreakWeeks": 10,
+      "serviceCount": 6,
+      "services": [
+        "Bing Copilot",
+        "ChatGPT",
+        "Claude",
+        "Gemini",
+        "Google AI Overview",
+        "Naver AI Mode"
+      ],
+      "byQuestion": {
+        "value": 16,
+        "magnetic": 1,
+        "best": 15
+      }
+    },
+    "PB2030MI": {
+      "mentions": 5,
+      "weekCount": 4,
+      "dates": [
+        "2026-11-15",
+        "2026-11-29",
+        "2026-12-06",
+        "2026-12-27"
+      ],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        1,
+        0,
+        0,
+        1
+      ],
+      "maxStreakWeeks": 2,
+      "serviceCount": 1,
+      "services": [
+        "ChatGPT"
+      ],
+      "byQuestion": {
+        "value": 4,
+        "best": 1
+      }
+    },
+    "VA-121": {
+      "mentions": 9,
+      "weekCount": 7,
+      "dates": [
+        "2026-10-25",
+        "2026-11-01",
+        "2026-11-08",
+        "2026-11-15",
+        "2026-12-06",
+        "2026-12-20",
+        "2026-12-27"
+      ],
+      "weeklyCounts": [
+        1,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        2
+      ],
+      "maxStreakWeeks": 4,
+      "serviceCount": 2,
+      "services": [
+        "Claude",
+        "Naver AI Mode"
+      ],
+      "byQuestion": {
+        "value": 4,
+        "best": 5
+      }
+    },
+    "VA-123": {
+      "mentions": 1,
+      "weekCount": 1,
+      "dates": [
+        "2026-11-29"
+      ],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 1,
+      "serviceCount": 1,
+      "services": [
+        "Bing Copilot"
+      ],
+      "byQuestion": {
+        "value": 1
+      }
+    },
+    "A1118": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "1000iQCPD": {
+      "mentions": 1,
+      "weekCount": 1,
+      "dates": [
+        "2026-12-13"
+      ],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 1,
+      "serviceCount": 1,
+      "services": [
+        "Naver AI Mode"
+      ],
+      "byQuestion": {
+        "best": 1
+      }
+    },
+    "QB610": {
+      "mentions": 22,
+      "weekCount": 10,
+      "dates": [
+        "2026-10-25",
+        "2026-11-01",
+        "2026-11-08",
+        "2026-11-15",
+        "2026-11-22",
+        "2026-11-29",
+        "2026-12-06",
+        "2026-12-13",
+        "2026-12-20",
+        "2026-12-27"
+      ],
+      "weeklyCounts": [
+        1,
+        1,
+        4,
+        4,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2
+      ],
+      "maxStreakWeeks": 10,
+      "serviceCount": 6,
+      "services": [
+        "ChatGPT",
+        "Claude",
+        "Gemini",
+        "Google AI Mode",
+        "Google AI Overview",
+        "Naver AI Mode"
+      ],
+      "byQuestion": {
+        "magnetic": 19,
+        "best": 3
+      }
+    },
+    "A1664": {
+      "mentions": 28,
+      "weekCount": 10,
+      "dates": [
+        "2026-10-25",
+        "2026-11-01",
+        "2026-11-08",
+        "2026-11-15",
+        "2026-11-22",
+        "2026-11-29",
+        "2026-12-06",
+        "2026-12-13",
+        "2026-12-20",
+        "2026-12-27"
+      ],
+      "weeklyCounts": [
+        2,
+        2,
+        4,
+        5,
+        3,
+        4,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maxStreakWeeks": 10,
+      "serviceCount": 6,
+      "services": [
+        "ChatGPT",
+        "Claude",
+        "Gemini",
+        "Google AI Mode",
+        "Google AI Overview",
+        "Naver AI Mode"
+      ],
+      "byQuestion": {
+        "magnetic": 23,
+        "best": 5
+      }
+    },
+    "BPD008bt": {
+      "mentions": 10,
+      "weekCount": 8,
+      "dates": [
+        "2026-10-25",
+        "2026-11-08",
+        "2026-11-15",
+        "2026-11-22",
+        "2026-12-06",
+        "2026-12-13",
+        "2026-12-20",
+        "2026-12-27"
+      ],
+      "weeklyCounts": [
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        1,
+        2,
+        1,
+        1
+      ],
+      "maxStreakWeeks": 4,
+      "serviceCount": 3,
+      "services": [
+        "ChatGPT",
+        "Claude",
+        "Naver AI Mode"
+      ],
+      "byQuestion": {
+        "magnetic": 10
+      }
+    },
+    "A1259": {
+      "mentions": 3,
+      "weekCount": 2,
+      "dates": [
+        "2026-11-15",
+        "2026-12-13"
+      ],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 1,
+      "serviceCount": 1,
+      "services": [
+        "Gemini"
+      ],
+      "byQuestion": {
+        "value": 2,
+        "best": 1
+      }
+    },
+    "P15ZM": {
+      "mentions": 6,
+      "weekCount": 4,
+      "dates": [
+        "2026-11-22",
+        "2026-12-13",
+        "2026-12-20",
+        "2026-12-27"
+      ],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        2,
+        1
+      ],
+      "maxStreakWeeks": 3,
+      "serviceCount": 2,
+      "services": [
+        "ChatGPT",
+        "Naver AI Mode"
+      ],
+      "byQuestion": {
+        "value": 6
+      }
+    },
+    "P-10000A": {
+      "mentions": 2,
+      "weekCount": 2,
+      "dates": [
+        "2026-12-13",
+        "2026-12-27"
+      ],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "maxStreakWeeks": 1,
+      "serviceCount": 1,
+      "services": [
+        "Naver AI Mode"
+      ],
+      "byQuestion": {
+        "value": 2
+      }
+    },
+    "PB570": {
+      "mentions": 1,
+      "weekCount": 1,
+      "dates": [
+        "2026-12-06"
+      ],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 1,
+      "serviceCount": 1,
+      "services": [
+        "Google AI Overview"
+      ],
+      "byQuestion": {
+        "magnetic": 1
+      }
+    },
+    "A1665": {
+      "mentions": 8,
+      "weekCount": 7,
+      "dates": [
+        "2026-10-25",
+        "2026-11-01",
+        "2026-11-08",
+        "2026-11-15",
+        "2026-11-22",
+        "2026-11-29",
+        "2026-12-27"
+      ],
+      "weeklyCounts": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "maxStreakWeeks": 6,
+      "serviceCount": 3,
+      "services": [
+        "Bing Copilot",
+        "Naver AI Mode",
+        "Naver AI Overview"
+      ],
+      "byQuestion": {
+        "magnetic": 6,
+        "best": 2
+      }
+    },
+    "BPD006bt": {
+      "mentions": 4,
+      "weekCount": 4,
+      "dates": [
+        "2026-10-25",
+        "2026-11-01",
+        "2026-12-20",
+        "2026-12-27"
+      ],
+      "weeklyCounts": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "maxStreakWeeks": 2,
+      "serviceCount": 3,
+      "services": [
+        "Claude",
+        "Naver AI Mode",
+        "Naver AI Overview"
+      ],
+      "byQuestion": {
+        "magnetic": 4
+      }
+    },
+    "EB-P3400": {
+      "mentions": 41,
+      "weekCount": 10,
+      "dates": [
+        "2026-10-25",
+        "2026-11-01",
+        "2026-11-08",
+        "2026-11-15",
+        "2026-11-22",
+        "2026-11-29",
+        "2026-12-06",
+        "2026-12-13",
+        "2026-12-20",
+        "2026-12-27"
+      ],
+      "weeklyCounts": [
+        2,
+        3,
+        5,
+        5,
+        5,
+        4,
+        5,
+        3,
+        4,
+        5
+      ],
+      "maxStreakWeeks": 10,
+      "serviceCount": 5,
+      "services": [
+        "Bing Copilot",
+        "Claude",
+        "Gemini",
+        "Google AI Overview",
+        "Naver AI Overview"
+      ],
+      "byQuestion": {
+        "value": 24,
+        "best": 17
+      }
+    },
+    "EB-U2500": {
+      "mentions": 10,
+      "weekCount": 7,
+      "dates": [
+        "2026-10-25",
+        "2026-11-01",
+        "2026-11-08",
+        "2026-11-15",
+        "2026-11-22",
+        "2026-11-29",
+        "2026-12-27"
+      ],
+      "weeklyCounts": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        1
+      ],
+      "maxStreakWeeks": 6,
+      "serviceCount": 3,
+      "services": [
+        "ChatGPT",
+        "Claude",
+        "Naver AI Mode"
+      ],
+      "byQuestion": {
+        "magnetic": 10
+      }
+    },
+    "A1638": {
+      "mentions": 13,
+      "weekCount": 9,
+      "dates": [
+        "2026-10-25",
+        "2026-11-01",
+        "2026-11-08",
+        "2026-11-15",
+        "2026-11-29",
+        "2026-12-06",
+        "2026-12-13",
+        "2026-12-20",
+        "2026-12-27"
+      ],
+      "weeklyCounts": [
+        1,
+        1,
+        2,
+        1,
+        0,
+        2,
+        1,
+        1,
+        2,
+        2
+      ],
+      "maxStreakWeeks": 5,
+      "serviceCount": 5,
+      "services": [
+        "ChatGPT",
+        "Claude",
+        "Google AI Mode",
+        "Google AI Overview",
+        "Naver AI Mode"
+      ],
+      "byQuestion": {
+        "value": 1,
+        "magnetic": 1,
+        "best": 11
+      }
+    },
+    "A1383": {
+      "mentions": 4,
+      "weekCount": 3,
+      "dates": [
+        "2026-11-01",
+        "2026-11-08",
+        "2026-11-15"
+      ],
+      "weeklyCounts": [
+        0,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 3,
+      "serviceCount": 2,
+      "services": [
+        "ChatGPT",
+        "Claude"
+      ],
+      "byQuestion": {
+        "best": 4
+      }
+    },
+    "A1654": {
+      "mentions": 6,
+      "weekCount": 5,
+      "dates": [
+        "2026-11-01",
+        "2026-11-08",
+        "2026-11-22",
+        "2026-12-06",
+        "2026-12-13"
+      ],
+      "weeklyCounts": [
+        0,
+        2,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 2,
+      "serviceCount": 4,
+      "services": [
+        "ChatGPT",
+        "Claude",
+        "Gemini",
+        "Google AI Overview"
+      ],
+      "byQuestion": {
+        "magnetic": 6
+      }
+    },
+    "BPD022": {
+      "mentions": 11,
+      "weekCount": 8,
+      "dates": [
+        "2026-10-25",
+        "2026-11-01",
+        "2026-11-08",
+        "2026-11-15",
+        "2026-11-29",
+        "2026-12-06",
+        "2026-12-20",
+        "2026-12-27"
+      ],
+      "weeklyCounts": [
+        1,
+        2,
+        1,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "maxStreakWeeks": 4,
+      "serviceCount": 2,
+      "services": [
+        "Naver AI Mode",
+        "Naver AI Overview"
+      ],
+      "byQuestion": {
+        "magnetic": 11
+      }
+    },
+    "BPD014": {
+      "mentions": 12,
+      "weekCount": 8,
+      "dates": [
+        "2026-10-25",
+        "2026-11-01",
+        "2026-11-08",
+        "2026-11-15",
+        "2026-11-22",
+        "2026-11-29",
+        "2026-12-13",
+        "2026-12-20"
+      ],
+      "weeklyCounts": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        0,
+        1,
+        1,
+        0
+      ],
+      "maxStreakWeeks": 6,
+      "serviceCount": 4,
+      "services": [
+        "Bing Copilot",
+        "ChatGPT",
+        "Naver AI Mode",
+        "Naver AI Overview"
+      ],
+      "byQuestion": {
+        "magnetic": 12
+      }
+    },
+    "BPD015": {
+      "mentions": 8,
+      "weekCount": 7,
+      "dates": [
+        "2026-10-25",
+        "2026-11-01",
+        "2026-11-08",
+        "2026-11-15",
+        "2026-11-22",
+        "2026-11-29",
+        "2026-12-20"
+      ],
+      "weeklyCounts": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "maxStreakWeeks": 6,
+      "serviceCount": 2,
+      "services": [
+        "Bing Copilot",
+        "Naver AI Mode"
+      ],
+      "byQuestion": {
+        "magnetic": 8
+      }
+    },
+    "BPD010": {
+      "mentions": 4,
+      "weekCount": 4,
+      "dates": [
+        "2026-10-25",
+        "2026-11-01",
+        "2026-11-08",
+        "2026-12-27"
+      ],
+      "weeklyCounts": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "maxStreakWeeks": 3,
+      "serviceCount": 2,
+      "services": [
+        "Naver AI Mode",
+        "Naver AI Overview"
+      ],
+      "byQuestion": {
+        "magnetic": 4
+      }
+    },
+    "BPB011": {
+      "mentions": 4,
+      "weekCount": 4,
+      "dates": [
+        "2026-10-25",
+        "2026-11-01",
+        "2026-11-22",
+        "2026-11-29"
+      ],
+      "weeklyCounts": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 2,
+      "serviceCount": 1,
+      "services": [
+        "Claude"
+      ],
+      "byQuestion": {
+        "magnetic": 3,
+        "best": 1
+      }
+    },
+    "QB310": {
+      "mentions": 11,
+      "weekCount": 8,
+      "dates": [
+        "2026-10-25",
+        "2026-11-01",
+        "2026-11-08",
+        "2026-11-15",
+        "2026-11-22",
+        "2026-11-29",
+        "2026-12-13",
+        "2026-12-27"
+      ],
+      "weeklyCounts": [
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "maxStreakWeeks": 6,
+      "serviceCount": 4,
+      "services": [
+        "Claude",
+        "Gemini",
+        "Google AI Overview",
+        "Naver AI Mode"
+      ],
+      "byQuestion": {
+        "value": 1,
+        "magnetic": 10
+      }
+    },
+    "FM11": {
+      "mentions": 16,
+      "weekCount": 9,
+      "dates": [
+        "2026-10-25",
+        "2026-11-01",
+        "2026-11-08",
+        "2026-11-15",
+        "2026-11-22",
+        "2026-11-29",
+        "2026-12-13",
+        "2026-12-20",
+        "2026-12-27"
+      ],
+      "weeklyCounts": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        0,
+        1,
+        2,
+        2
+      ],
+      "maxStreakWeeks": 6,
+      "serviceCount": 1,
+      "services": [
+        "Naver AI Mode"
+      ],
+      "byQuestion": {
+        "value": 5,
+        "magnetic": 6,
+        "best": 5
+      }
+    },
+    "MT-65": {
+      "mentions": 5,
+      "weekCount": 4,
+      "dates": [
+        "2026-11-01",
+        "2026-12-06",
+        "2026-12-13",
+        "2026-12-20"
+      ],
+      "weeklyCounts": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        0
+      ],
+      "maxStreakWeeks": 3,
+      "serviceCount": 2,
+      "services": [
+        "Claude",
+        "Google AI Overview"
+      ],
+      "byQuestion": {
+        "value": 4,
+        "best": 1
+      }
+    },
+    "A1289": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "NAT 10000 BATTERY": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "ICN-MP36-10K": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "VA-111": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "21700 5000mAh": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "PBP-100": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "CREBATHT": {
+      "mentions": null,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "BPB002": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "A1642": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "Pebble": {
+      "mentions": null,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "BPD005": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "JTS-PB100": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "E2038": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "E2037": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "A1112011": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "SPB_PWBK_MGSF": {
+      "mentions": null,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "1260100-1P3S": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "PISnet Bottle": {
+      "mentions": null,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "40ALLG2WWW": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "HKD-44": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "JTC-H1": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "21700-5000mAh": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "A1647": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "A1652": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "A1257": {
+      "mentions": 2,
+      "weekCount": 2,
+      "dates": [
+        "2026-12-20",
+        "2026-12-27"
+      ],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "maxStreakWeeks": 2,
+      "serviceCount": 2,
+      "services": [
+        "Gemini",
+        "Google AI Overview"
+      ],
+      "byQuestion": {
+        "value": 2
+      }
+    },
+    "A1681": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    },
+    "A1689": {
+      "mentions": 0,
+      "weekCount": 0,
+      "dates": [],
+      "weeklyCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxStreakWeeks": 0,
+      "serviceCount": 0,
+      "services": [],
+      "byQuestion": {}
+    }
+  }
+}
